@@ -23,7 +23,7 @@ report includes the section through the reviewed tool pin described below.
 
 The coverage-declaration section is also under development after the prepared
 preview. It is included when running a reviewed build containing this addition;
-the automatic CI tool pin does not yet include it.
+Evagix's automatic CI report includes it through the reviewed tool pin below.
 
 ## Local invocation
 
@@ -205,7 +205,7 @@ events and does not start after workflow cancellation. Push and release gates
 are unchanged.
 
 The job installs the tool from reviewed commit
-`69701c2ee29fa4e97f630bf430c714110cbe74f0`, using that commit's build constraints
+`f0b2170ce0273e7845bb39cca40990059c28df99`, using that commit's build constraints
 in an isolated environment. Updating this pin is a separate reviewed change;
 the tool and its constraints are not loaded from the inspected checkout. The PR's head
 checkout is read only as Git data by the installed tool, outside the checkout's
@@ -213,14 +213,17 @@ import path. The workflow itself is still PR-controlled, so this is not a truste
 policy-enforcement boundary.
 
 The pinned version reports checks, deleted-file references, deleted-script
-instructions, supported test changes and a GitHub-associated JUnit section when a
-usable transfer is available. The four inspections use the requested base and head commits;
+instructions, supported test changes, lower literal coverage declarations and a
+GitHub-associated JUnit section when a usable transfer is available. The five
+inspections use the requested base and head commits;
 the JUnit section compares the artifact with the current run, selected attempt
 and PR identities. Actual tested-code and producing-attempt provenance remain
 unknown. Incomplete inspection makes the review incomplete.
 
-This pin excludes the newer coverage-declaration section. Enabling it in the
-automatic report requires a separate reviewed tool-pin update.
+Lower coverage declarations remain advisory. Incomplete coverage inspection
+keeps the other sections visible and makes the reporting job incomplete; a
+successful check or complete JUnit transfer cannot override it. Actual coverage,
+execution and merge readiness are not inferred.
 
 The `Quality gates` job writes pytest XML to the runner's temporary directory,
 without changing pytest's exit status or the coverage threshold. On PR runs,
