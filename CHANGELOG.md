@@ -24,6 +24,7 @@ All notable user-facing changes to Evagix are documented here.
 
 ### Fixed
 
+- Redact supported GitHub token patterns after underscore prefixes, including local JUnit display identities, while preserving surrounding text and existing report contracts.
 - Keep JSON output parseable when final text redaction would consume string delimiters or insert literal newlines, including credential examples in test identifiers. The fallback redacts structured values before serializing; ordinary text and valid redacted JSON are unchanged.
 
 ## 0.2.0a1 (unreleased preview)

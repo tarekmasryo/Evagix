@@ -178,3 +178,32 @@ def test_cli_json_survives_final_redaction_of_mysql_parameter_ids(
     assert "synthetic-secret" not in output
     assert payload["counts"]["passed"] == 1
     assert payload["suites"][0]["cases"][0]["name"].endswith("-p[REDACTED]")
+
+
+@pytest.mark.parametrize("output_format", ["text", "json"])
+def test_cli_redacts_github_tokens_after_underscore_in_junit_identities(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], output_format: str
+) -> None:
+    secret = "ghp_" + "A" * 36
+    path = tmp_path / "report.xml"
+    path.write_text(
+        f'<testsuite name="suite_{secret}" tests="1" failures="1" errors="0" skipped="0">'
+        f'<testcase name="test_{secret}" classname="module_{secret}"><failure/></testcase></testsuite>',
+        encoding="utf-8",
+    )
+    assert main(["junit-report", str(path), "--format", output_format]) == 0
+    output = capsys.readouterr()
+    assert output.err == ""
+    assert secret not in output.out
+    for prefix in ("suite_", "test_", "module_"):
+        assert prefix + "[REDACTED]" in output.out
+    if output_format == "json":
+        payload = json.loads(output.out)
+        assert payload["counts"]["cases"] == payload["counts"]["failed"] == 1
+        assert payload["reported_outcome"] == "failed"
+        assert payload["collection_status"] == "complete"
+        assert payload["source_verification"] == "unverified"
+        assert payload["revision_binding"] == "unknown"
+        assert payload["suites"][0]["cases"][0]["name"] == "test_[REDACTED]"
+    else:
+        assert "Report collection: complete; reported outcome: failed" in output.out

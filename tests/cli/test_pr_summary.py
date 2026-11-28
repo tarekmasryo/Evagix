@@ -371,6 +371,30 @@ def test_untrusted_junit_labels_are_redacted_literal_and_do_not_leak_bodies(
     )
 
 
+@pytest.mark.parametrize("use_expectations", [False, True])
+def test_summary_redacts_github_token_after_underscore_in_junit_name(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    use_expectations: bool,
+) -> None:
+    repo = _repository(tmp_path)
+    secret = "ghp_" + "A" * 36
+    xml = _junit_xml(marker="<failure/>", failures=1)
+    xml = xml.replace('name="test_case"', f'name="test_&lt;img src=x&gt;_{secret}"')
+    report = tmp_path / "report.xml"
+    report.write_text(xml, encoding="utf-8")
+    monkeypatch.setattr(pr_summary, "collect_pr_checks", lambda *a, **k: PullRequestChecks(_payload(repo)))
+    assert pr_summary.main([*repo.args(expectations=use_expectations), "--junit-report", str(report)]) == 0
+    captured = capsys.readouterr()
+    assert captured.err == ""
+    assert secret not in captured.out
+    assert "test_<img src=x>_[REDACTED]" in captured.out
+    assert "**Collection:** complete; **Reported outcome:** failed" in captured.out
+    assert "cases=1, passed=0, failed=1, error=0, skipped=0" in captured.out
+    assert "Source verification: `unverified`; revision binding: `unknown`" in captured.out
+
+
 def test_summary_uses_base_expectations_and_one_collection_without_worktree_execution(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
