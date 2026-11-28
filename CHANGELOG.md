@@ -6,7 +6,7 @@ All notable user-facing changes to Evagix are documented here.
 
 ### Added
 
-- Include advisory coverage-threshold reductions in combined PR summaries for the same committed revisions. Missing or ambiguous declarations remain explicit; incomplete coverage inspection makes the summary incomplete. Standalone commands and the pinned automatic CI report are unchanged.
+- Include advisory coverage-threshold reductions in combined PR summaries for the same committed revisions. Missing or ambiguous declarations remain explicit; incomplete coverage inspection makes the summary incomplete. Standalone commands are unchanged.
 - Preview `changed --coverage` for advisory comparison of lower literal pytest-cov thresholds in committed GitHub Actions workflows. Reports include source locations and explicit comparison limits; missing or dynamic values are not treated as zero. Existing command contracts and CI gates are unchanged.
 - Include advisory test-file removals and added unconditional skip declarations in combined PR summaries for the same committed revisions. Rename candidates and inspection limits remain visible; incomplete test inspection makes the summary incomplete. Standalone commands and the pinned automatic CI report are unchanged.
 - Preview `changed --tests` for advisory review of removed Python test-file paths and added literal unconditional pytest skip declarations. Git rename candidates are shown separately; conditional skips, working-tree changes and test execution are excluded. Existing report contracts and automatic summaries are unchanged.
@@ -17,6 +17,7 @@ All notable user-facing changes to Evagix are documented here.
 
 ### Changed
 
+- Update this repository's reviewed CI tool pin to include lower literal coverage declarations in automatic advisory summaries. Reductions remain advisory; incomplete inspection makes the reporting job incomplete. Permissions, isolation, JUnit transfer and existing quality gates are unchanged.
 - Update this repository's reviewed CI tool pin to include test-file removals, added unconditional skip declarations and rename candidates in the automatic advisory summary. Complete findings remain advisory; incomplete test inspection makes the reporting job incomplete. Permissions, isolation, JUnit transfer and existing quality gates are unchanged.
 - Associate the minimized JUnit artifact in this repository's automatic PR summary with GitHub run metadata. The reviewed tool receives the original archive, upload ID and current run/attempt, with read-only Actions access and explicit incomplete or mismatched results. Test gates and public CLI/schema contracts are unchanged; artifact-producing attempt and tested-code provenance remain unknown.
 - Include minimized `Quality gates` JUnit results in this repository's advisory PR summary. Only counters and outcome markers are transferred, with ordinal labels and one-day retention; missing, incomplete or stale transfers are explicit. The reviewed tool pin includes JUnit support. Test gates, public CLI contracts and unverified report semantics are unchanged.
