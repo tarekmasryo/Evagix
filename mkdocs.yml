@@ -89,6 +89,7 @@ nav:
       - How Evagix Works: concepts.md
   - Internals:
       - Architecture: architecture.md
+      - PR Summary Evaluation: guides/pr-summary-evaluation.md
 
 extra:
   social:
