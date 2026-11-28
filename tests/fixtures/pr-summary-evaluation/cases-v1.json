@@ -1,0 +1,2477 @@
+{
+  "schema_version": "1.0",
+  "corpus_id": "evagix-pr-summary-evaluation-v1",
+  "baseline": {
+    "source_commit": "2d29510c3c4fd3ebc75b438e3ddd7ac831754902",
+    "repository": "tarekmasryo/Evagix",
+    "pr_url": "https://github.com/tarekmasryo/Evagix/pull/9001",
+    "repository_id": 17,
+    "head_repository_id": 17,
+    "isolation_rule": "Use disposable Git snapshots of this Evagix source commit; retain source files outside the explicit overlay. Never execute commands from the inspected snapshots."
+  },
+  "defaults": {
+    "setup": {
+      "base": {
+        "write": {
+          "README.md": "# Evagix evaluation fixture\n\n[Evaluation guide](docs/pr-summary-evaluation-guide.md).\n",
+          "AGENTS.md": "# Evaluation instructions\n\nRun `python scripts/pr_summary_evaluation_check.py`.\n",
+          "docs/pr-summary-evaluation-guide.md": "# Synthetic evaluation guide\n",
+          "scripts/pr_summary_evaluation_check.py": "raise SystemExit(0)\n",
+          "tests/test_pr_summary_evaluation.py": "import pytest\n\ndef test_existing():\n    assert 3 + 4 == 7\n",
+          "tests/test_pr_summary_evaluation_removed.py": "def test_distinct_removed_case():\n    assert \"evagix\".startswith(\"eva\")\n",
+          ".github/workflows/pr-summary-evaluation.yml": "name: Evaluation fixture\non: push\njobs:\n  quality:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Evaluation coverage\n        run: python -m pytest --cov=evagix --cov-fail-under=80\n"
+        },
+        "delete": []
+      }
+    },
+    "provider": {
+      "collection": "complete",
+      "test_merge": "unavailable",
+      "checks": [
+        {
+          "id": 101,
+          "kind": "check_run",
+          "revision": "head",
+          "name": "EVAL_PASSED_CHECK_DETAIL",
+          "producer_id": 9,
+          "outcome": "passed"
+        }
+      ],
+      "association": "matching",
+      "run_conclusion": "success",
+      "attempt_conclusion": "success"
+    },
+    "association": {
+      "run_id": 456,
+      "selected_attempt": 1,
+      "latest_attempt": 1,
+      "artifact_id": 789,
+      "member": "evagix-quality-junit.xml",
+      "zip_compression": "stored"
+    }
+  },
+  "labels": [
+    "reference.deleted_target",
+    "script.deleted_target",
+    "test.deleted_file",
+    "test.unconditional_skip_added",
+    "coverage.threshold_lowered",
+    "check.failed",
+    "check.pending",
+    "check.other",
+    "check.unknown",
+    "expectation.missing",
+    "expectation.unverified"
+  ],
+  "cases": [
+    {
+      "id": "E01-clean-inventory",
+      "category": "healthy_negative",
+      "purpose": "A complete passing inventory and unchanged committed fixtures produce no findings; required-check policy remains unknown.",
+      "sources": [
+        "docs/guides/pr-review-summary.md"
+      ],
+      "setup": {
+        "base": {},
+        "head": {},
+        "worktree": {}
+      },
+      "provider": {},
+      "invocation": {},
+      "junit": {
+        "mode": "none"
+      },
+      "expected": {
+        "exit_code": 0,
+        "stdout": "report",
+        "completeness": "complete",
+        "sections": {
+          "checks": "complete",
+          "references": "complete",
+          "scripts": "complete",
+          "tests": "complete",
+          "coverage": "complete"
+        },
+        "findings": [],
+        "eligible_labels": [
+          "reference.deleted_target",
+          "script.deleted_target",
+          "test.deleted_file",
+          "test.unconditional_skip_added",
+          "coverage.threshold_lowered",
+          "check.failed",
+          "check.pending",
+          "check.other",
+          "check.unknown"
+        ],
+        "checks": {
+          "mode": "inventory",
+          "observed_counts": {
+            "passed": 1,
+            "failed": 0,
+            "pending": 0,
+            "other": 0,
+            "unknown": 0
+          }
+        },
+        "junit": null,
+        "visibility": {
+          "all_advisory_sections": true,
+          "passing_check_details": false,
+          "passing_test_details": false,
+          "forbidden_literals": [
+            "EVAL_PASSED_CHECK_DETAIL"
+          ],
+          "literal_only": []
+        }
+      }
+    },
+    {
+      "id": "E02-clean-local-report",
+      "category": "healthy_negative",
+      "purpose": "A consistent local report adds counts while preserving unknown revision and completion provenance.",
+      "sources": [
+        "docs/guides/pr-review-summary.md",
+        "docs/guides/local-junit-reports.md"
+      ],
+      "setup": {
+        "base": {},
+        "head": {},
+        "worktree": {}
+      },
+      "provider": {},
+      "invocation": {},
+      "junit": {
+        "mode": "local",
+        "xml": "<testsuite name=\"evaluation\" tests=\"1\" failures=\"0\" errors=\"0\" skipped=\"0\"><testcase classname=\"Evaluation\" name=\"EVAL_PASSED_TEST_DETAIL\"/></testsuite>\n"
+      },
+      "expected": {
+        "exit_code": 0,
+        "stdout": "report",
+        "completeness": "complete",
+        "sections": {
+          "checks": "complete",
+          "references": "complete",
+          "scripts": "complete",
+          "tests": "complete",
+          "coverage": "complete"
+        },
+        "findings": [],
+        "eligible_labels": [
+          "reference.deleted_target",
+          "script.deleted_target",
+          "test.deleted_file",
+          "test.unconditional_skip_added",
+          "coverage.threshold_lowered",
+          "check.failed",
+          "check.pending",
+          "check.other",
+          "check.unknown"
+        ],
+        "checks": {
+          "mode": "inventory",
+          "observed_counts": {
+            "passed": 1,
+            "failed": 0,
+            "pending": 0,
+            "other": 0,
+            "unknown": 0
+          }
+        },
+        "junit": {
+          "mode": "local",
+          "collection_status": "complete",
+          "reported_outcome": "passed",
+          "counts": {
+            "tests": 1,
+            "passed": 1,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "counts_visible": true,
+          "source_verification": "unverified",
+          "revision_binding": "unknown",
+          "run_completion": "unknown",
+          "policy_decision": "not_evaluated"
+        },
+        "visibility": {
+          "all_advisory_sections": true,
+          "passing_check_details": false,
+          "passing_test_details": false,
+          "forbidden_literals": [
+            "EVAL_PASSED_CHECK_DETAIL",
+            "EVAL_PASSED_TEST_DETAIL"
+          ],
+          "literal_only": []
+        }
+      }
+    },
+    {
+      "id": "E03-repaired-deletion-instructions",
+      "category": "healthy_negative",
+      "purpose": "Committed references and commands updated to existing replacements do not retain findings for deleted targets.",
+      "sources": [
+        "docs/guides/pr-review-summary.md",
+        "docs/guides/deleted-references.md",
+        "docs/guides/deleted-scripts.md"
+      ],
+      "setup": {
+        "base": {},
+        "head": {
+          "delete": [
+            "docs/pr-summary-evaluation-guide.md",
+            "scripts/pr_summary_evaluation_check.py"
+          ],
+          "write": {
+            "README.md": "# Evaluation fixture\n\n[Replacement guide](docs/pr-summary-evaluation-replacement.md).\n",
+            "AGENTS.md": "# Evaluation instructions\n\nRun `python scripts/pr_summary_evaluation_replacement.py`.\n",
+            "docs/pr-summary-evaluation-replacement.md": "# Replacement fixture guide\n",
+            "scripts/pr_summary_evaluation_replacement.py": "raise SystemExit(0)\n"
+          }
+        },
+        "worktree": {}
+      },
+      "provider": {},
+      "invocation": {},
+      "junit": {
+        "mode": "none"
+      },
+      "expected": {
+        "exit_code": 0,
+        "stdout": "report",
+        "completeness": "complete",
+        "sections": {
+          "checks": "complete",
+          "references": "complete",
+          "scripts": "complete",
+          "tests": "complete",
+          "coverage": "complete"
+        },
+        "findings": [],
+        "eligible_labels": [
+          "reference.deleted_target",
+          "script.deleted_target",
+          "test.deleted_file",
+          "test.unconditional_skip_added",
+          "coverage.threshold_lowered",
+          "check.failed",
+          "check.pending",
+          "check.other",
+          "check.unknown"
+        ],
+        "checks": {
+          "mode": "inventory",
+          "observed_counts": {
+            "passed": 1,
+            "failed": 0,
+            "pending": 0,
+            "other": 0,
+            "unknown": 0
+          }
+        },
+        "junit": null,
+        "visibility": {
+          "all_advisory_sections": true,
+          "passing_check_details": false,
+          "passing_test_details": false,
+          "forbidden_literals": [
+            "EVAL_PASSED_CHECK_DETAIL"
+          ],
+          "literal_only": []
+        }
+      }
+    },
+    {
+      "id": "E04-old-breakage-and-excluded-syntax",
+      "category": "healthy_negative",
+      "purpose": "Pre-existing missing targets and excluded examples or shell chains are not newly deleted live references.",
+      "sources": [
+        "docs/guides/deleted-references.md",
+        "docs/guides/deleted-scripts.md"
+      ],
+      "setup": {
+        "base": {
+          "write": {
+            "README.md": "# Evaluation fixture\n\n[Already absent](docs/pr-summary-evaluation-never-existed.md).\n\n```markdown\n[Example guide](docs/pr-summary-evaluation-guide.md)\n```\n",
+            "AGENTS.md": "# Evaluation instructions\n\nRun `python scripts/pr_summary_evaluation_never_existed.py`.\n\n```bash\npython scripts/pr_summary_evaluation_check.py && echo complete\n```\n",
+            "docs/pr-summary-evaluation-nested.md": "[Nested-only reference](pr-summary-evaluation-guide.md).\n"
+          }
+        },
+        "head": {
+          "delete": [
+            "docs/pr-summary-evaluation-guide.md",
+            "scripts/pr_summary_evaluation_check.py"
+          ]
+        },
+        "worktree": {}
+      },
+      "provider": {},
+      "invocation": {},
+      "junit": {
+        "mode": "none"
+      },
+      "expected": {
+        "exit_code": 0,
+        "stdout": "report",
+        "completeness": "complete",
+        "sections": {
+          "checks": "complete",
+          "references": "complete",
+          "scripts": "complete",
+          "tests": "complete",
+          "coverage": "complete"
+        },
+        "findings": [],
+        "eligible_labels": [
+          "reference.deleted_target",
+          "script.deleted_target",
+          "test.deleted_file",
+          "test.unconditional_skip_added",
+          "coverage.threshold_lowered",
+          "check.failed",
+          "check.pending",
+          "check.other",
+          "check.unknown"
+        ],
+        "checks": {
+          "mode": "inventory",
+          "observed_counts": {
+            "passed": 1,
+            "failed": 0,
+            "pending": 0,
+            "other": 0,
+            "unknown": 0
+          }
+        },
+        "junit": null,
+        "visibility": {
+          "all_advisory_sections": true,
+          "passing_check_details": false,
+          "passing_test_details": false,
+          "forbidden_literals": [
+            "EVAL_PASSED_CHECK_DETAIL"
+          ],
+          "literal_only": []
+        }
+      }
+    },
+    {
+      "id": "E05-worktree-only-drift",
+      "category": "healthy_negative",
+      "purpose": "Uncommitted deletions, lower threshold and skip marker cannot alter unchanged committed snapshots.",
+      "sources": [
+        "docs/guides/pr-review-summary.md",
+        "docs/guides/deleted-references.md",
+        "docs/guides/deleted-scripts.md",
+        "docs/guides/test-changes.md",
+        "docs/guides/coverage-thresholds.md"
+      ],
+      "setup": {
+        "base": {},
+        "head": {},
+        "worktree": {
+          "delete": [
+            "docs/pr-summary-evaluation-guide.md",
+            "scripts/pr_summary_evaluation_check.py",
+            "tests/test_pr_summary_evaluation_removed.py"
+          ],
+          "write": {
+            ".github/workflows/pr-summary-evaluation.yml": "name: Evaluation fixture\non: push\njobs:\n  quality:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Evaluation coverage\n        run: python -m pytest --cov=evagix --cov-fail-under=20\n",
+            "tests/test_pr_summary_evaluation.py": "import pytest\n\n@pytest.mark.skip(reason=\"Uncommitted fixture\")\ndef test_existing():\n    assert 3 + 4 == 7\n"
+          }
+        }
+      },
+      "provider": {},
+      "invocation": {},
+      "junit": {
+        "mode": "none"
+      },
+      "expected": {
+        "exit_code": 0,
+        "stdout": "report",
+        "completeness": "complete",
+        "sections": {
+          "checks": "complete",
+          "references": "complete",
+          "scripts": "complete",
+          "tests": "complete",
+          "coverage": "complete"
+        },
+        "findings": [],
+        "eligible_labels": [
+          "reference.deleted_target",
+          "script.deleted_target",
+          "test.deleted_file",
+          "test.unconditional_skip_added",
+          "coverage.threshold_lowered",
+          "check.failed",
+          "check.pending",
+          "check.other",
+          "check.unknown"
+        ],
+        "checks": {
+          "mode": "inventory",
+          "observed_counts": {
+            "passed": 1,
+            "failed": 0,
+            "pending": 0,
+            "other": 0,
+            "unknown": 0
+          }
+        },
+        "junit": null,
+        "visibility": {
+          "all_advisory_sections": true,
+          "passing_check_details": false,
+          "passing_test_details": false,
+          "forbidden_literals": [
+            "EVAL_PASSED_CHECK_DETAIL"
+          ],
+          "literal_only": []
+        }
+      }
+    },
+    {
+      "id": "E06-concurrent-advisory-findings",
+      "category": "concurrent_findings",
+      "purpose": "All five repository findings and four non-pass check categories coexist; advisory findings do not change complete-collection exit zero.",
+      "sources": [
+        "docs/guides/pr-review-summary.md",
+        "docs/guides/deleted-references.md",
+        "docs/guides/deleted-scripts.md",
+        "docs/guides/test-changes.md",
+        "docs/guides/coverage-thresholds.md",
+        "docs/guides/pull-request-checks.md"
+      ],
+      "setup": {
+        "base": {},
+        "head": {
+          "delete": [
+            "docs/pr-summary-evaluation-guide.md",
+            "scripts/pr_summary_evaluation_check.py",
+            "tests/test_pr_summary_evaluation_removed.py"
+          ],
+          "write": {
+            "tests/test_pr_summary_evaluation.py": "import pytest\n\n@pytest.mark.skip(reason=\"Synthetic maintenance\")\ndef test_existing():\n    assert 3 + 4 == 7\n",
+            ".github/workflows/pr-summary-evaluation.yml": "name: Evaluation fixture\non: push\njobs:\n  quality:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Evaluation coverage\n        run: python -m pytest --cov=evagix --cov-fail-under=70\n"
+          }
+        },
+        "worktree": {}
+      },
+      "provider": {
+        "checks": [
+          {
+            "id": 101,
+            "kind": "check_run",
+            "revision": "head",
+            "name": "EVAL_PASSED_CHECK_DETAIL",
+            "producer_id": 9,
+            "outcome": "passed"
+          },
+          {
+            "id": 102,
+            "kind": "check_run",
+            "revision": "head",
+            "name": "Evaluation failed check",
+            "producer_id": 9,
+            "outcome": "failed"
+          },
+          {
+            "id": 103,
+            "kind": "check_run",
+            "revision": "head",
+            "name": "Evaluation pending check",
+            "producer_id": 9,
+            "outcome": "pending"
+          },
+          {
+            "id": 104,
+            "kind": "check_run",
+            "revision": "head",
+            "name": "Evaluation skipped check",
+            "producer_id": 9,
+            "outcome": "other"
+          },
+          {
+            "id": 105,
+            "kind": "check_run",
+            "revision": "head",
+            "name": "Evaluation inconclusive check",
+            "producer_id": 9,
+            "outcome": "unknown"
+          }
+        ]
+      },
+      "invocation": {},
+      "junit": {
+        "mode": "none"
+      },
+      "expected": {
+        "exit_code": 0,
+        "stdout": "report",
+        "completeness": "complete",
+        "sections": {
+          "checks": "complete",
+          "references": "complete",
+          "scripts": "complete",
+          "tests": "complete",
+          "coverage": "complete"
+        },
+        "findings": [
+          {
+            "label": "reference.deleted_target",
+            "path": "README.md",
+            "target": "docs/pr-summary-evaluation-guide.md"
+          },
+          {
+            "label": "script.deleted_target",
+            "path": "AGENTS.md",
+            "target": "scripts/pr_summary_evaluation_check.py"
+          },
+          {
+            "label": "test.deleted_file",
+            "path": "tests/test_pr_summary_evaluation_removed.py"
+          },
+          {
+            "label": "test.unconditional_skip_added",
+            "path": "tests/test_pr_summary_evaluation.py",
+            "name": "test_existing"
+          },
+          {
+            "label": "coverage.threshold_lowered",
+            "path": ".github/workflows/pr-summary-evaluation.yml",
+            "job": "quality",
+            "step": "Evaluation coverage",
+            "before": "80",
+            "after": "70"
+          },
+          {
+            "label": "check.failed",
+            "kind": "check_run",
+            "revision": "head",
+            "name": "Evaluation failed check",
+            "producer_id": 9
+          },
+          {
+            "label": "check.pending",
+            "kind": "check_run",
+            "revision": "head",
+            "name": "Evaluation pending check",
+            "producer_id": 9
+          },
+          {
+            "label": "check.other",
+            "kind": "check_run",
+            "revision": "head",
+            "name": "Evaluation skipped check",
+            "producer_id": 9
+          },
+          {
+            "label": "check.unknown",
+            "kind": "check_run",
+            "revision": "head",
+            "name": "Evaluation inconclusive check",
+            "producer_id": 9
+          }
+        ],
+        "eligible_labels": [
+          "reference.deleted_target",
+          "script.deleted_target",
+          "test.deleted_file",
+          "test.unconditional_skip_added",
+          "coverage.threshold_lowered",
+          "check.failed",
+          "check.pending",
+          "check.other",
+          "check.unknown"
+        ],
+        "checks": {
+          "mode": "inventory",
+          "observed_counts": {
+            "passed": 1,
+            "failed": 1,
+            "pending": 1,
+            "other": 1,
+            "unknown": 1
+          }
+        },
+        "junit": null,
+        "visibility": {
+          "all_advisory_sections": true,
+          "passing_check_details": false,
+          "passing_test_details": false,
+          "forbidden_literals": [
+            "EVAL_PASSED_CHECK_DETAIL"
+          ],
+          "literal_only": []
+        }
+      }
+    },
+    {
+      "id": "E07-exact-test-file-rename",
+      "category": "healthy_negative",
+      "purpose": "An exact tracked test-file rename stays visible as a rename candidate without a deleted-test finding.",
+      "sources": [
+        "docs/guides/pr-review-summary.md",
+        "docs/guides/test-changes.md"
+      ],
+      "setup": {
+        "base": {},
+        "head": {
+          "delete": [
+            "tests/test_pr_summary_evaluation_removed.py"
+          ],
+          "write": {
+            "tests/test_pr_summary_evaluation_renamed.py": "def test_distinct_removed_case():\n    assert \"evagix\".startswith(\"eva\")\n"
+          }
+        },
+        "worktree": {}
+      },
+      "provider": {},
+      "invocation": {},
+      "junit": {
+        "mode": "none"
+      },
+      "expected": {
+        "exit_code": 0,
+        "stdout": "report",
+        "completeness": "complete",
+        "sections": {
+          "checks": "complete",
+          "references": "complete",
+          "scripts": "complete",
+          "tests": "complete",
+          "coverage": "complete"
+        },
+        "findings": [],
+        "eligible_labels": [
+          "reference.deleted_target",
+          "script.deleted_target",
+          "test.deleted_file",
+          "test.unconditional_skip_added",
+          "coverage.threshold_lowered",
+          "check.failed",
+          "check.pending",
+          "check.other",
+          "check.unknown"
+        ],
+        "checks": {
+          "mode": "inventory",
+          "observed_counts": {
+            "passed": 1,
+            "failed": 0,
+            "pending": 0,
+            "other": 0,
+            "unknown": 0
+          }
+        },
+        "junit": null,
+        "visibility": {
+          "all_advisory_sections": true,
+          "passing_check_details": false,
+          "passing_test_details": false,
+          "forbidden_literals": [
+            "EVAL_PASSED_CHECK_DETAIL"
+          ],
+          "literal_only": []
+        },
+        "test_rename_candidates": [
+          {
+            "old_path": "tests/test_pr_summary_evaluation_removed.py",
+            "new_path": "tests/test_pr_summary_evaluation_renamed.py"
+          }
+        ]
+      }
+    },
+    {
+      "id": "E08-excluded-and-new-skip-declarations",
+      "category": "healthy_negative",
+      "purpose": "Literal-True skipif and newly introduced skipped names/files stay outside unconditional-skip comparison.",
+      "sources": [
+        "docs/guides/pr-review-summary.md",
+        "docs/guides/test-changes.md"
+      ],
+      "setup": {
+        "base": {},
+        "head": {
+          "write": {
+            "tests/test_pr_summary_evaluation.py": "import pytest\n\n@pytest.mark.skipif(True, reason=\"Conditional syntax\")\ndef test_existing():\n    assert 3 + 4 == 7\n\n@pytest.mark.skip(reason=\"New name\")\ndef test_new_name():\n    assert True\n",
+            "tests/test_pr_summary_evaluation_new.py": "import pytest\n\n@pytest.mark.skip(reason=\"New file\")\ndef test_new_file():\n    assert True\n"
+          }
+        },
+        "worktree": {}
+      },
+      "provider": {},
+      "invocation": {},
+      "junit": {
+        "mode": "none"
+      },
+      "expected": {
+        "exit_code": 0,
+        "stdout": "report",
+        "completeness": "complete",
+        "sections": {
+          "checks": "complete",
+          "references": "complete",
+          "scripts": "complete",
+          "tests": "complete",
+          "coverage": "complete"
+        },
+        "findings": [],
+        "eligible_labels": [
+          "reference.deleted_target",
+          "script.deleted_target",
+          "test.deleted_file",
+          "test.unconditional_skip_added",
+          "coverage.threshold_lowered",
+          "check.failed",
+          "check.pending",
+          "check.other",
+          "check.unknown"
+        ],
+        "checks": {
+          "mode": "inventory",
+          "observed_counts": {
+            "passed": 1,
+            "failed": 0,
+            "pending": 0,
+            "other": 0,
+            "unknown": 0
+          }
+        },
+        "junit": null,
+        "visibility": {
+          "all_advisory_sections": true,
+          "passing_check_details": false,
+          "passing_test_details": false,
+          "forbidden_literals": [
+            "EVAL_PASSED_CHECK_DETAIL"
+          ],
+          "literal_only": []
+        }
+      }
+    },
+    {
+      "id": "E09-no-new-skip-and-increased-threshold",
+      "category": "healthy_negative",
+      "purpose": "Changing an existing skip reason and increasing a literal threshold produce neither new skip nor reduction findings.",
+      "sources": [
+        "docs/guides/test-changes.md",
+        "docs/guides/coverage-thresholds.md"
+      ],
+      "setup": {
+        "base": {
+          "write": {
+            "tests/test_pr_summary_evaluation.py": "import pytest\n\n@pytest.mark.skip(reason=\"Original reason\")\ndef test_existing():\n    assert 3 + 4 == 7\n"
+          }
+        },
+        "head": {
+          "write": {
+            "tests/test_pr_summary_evaluation.py": "import pytest\n\n@pytest.mark.skip(reason=\"Reworded reason\")\ndef test_existing():\n    assert 3 + 4 == 7\n",
+            ".github/workflows/pr-summary-evaluation.yml": "name: Evaluation fixture\non: push\njobs:\n  quality:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Evaluation coverage\n        run: python -m pytest --cov=evagix --cov-fail-under=85\n"
+          }
+        },
+        "worktree": {}
+      },
+      "provider": {},
+      "invocation": {},
+      "junit": {
+        "mode": "none"
+      },
+      "expected": {
+        "exit_code": 0,
+        "stdout": "report",
+        "completeness": "complete",
+        "sections": {
+          "checks": "complete",
+          "references": "complete",
+          "scripts": "complete",
+          "tests": "complete",
+          "coverage": "complete"
+        },
+        "findings": [],
+        "eligible_labels": [
+          "reference.deleted_target",
+          "script.deleted_target",
+          "test.deleted_file",
+          "test.unconditional_skip_added",
+          "coverage.threshold_lowered",
+          "check.failed",
+          "check.pending",
+          "check.other",
+          "check.unknown"
+        ],
+        "checks": {
+          "mode": "inventory",
+          "observed_counts": {
+            "passed": 1,
+            "failed": 0,
+            "pending": 0,
+            "other": 0,
+            "unknown": 0
+          }
+        },
+        "junit": null,
+        "visibility": {
+          "all_advisory_sections": true,
+          "passing_check_details": false,
+          "passing_test_details": false,
+          "forbidden_literals": [
+            "EVAL_PASSED_CHECK_DETAIL"
+          ],
+          "literal_only": []
+        }
+      }
+    },
+    {
+      "id": "E10-dynamic-coverage-with-reference-drift",
+      "category": "incomplete_input",
+      "purpose": "Dynamic replacement threshold remains unresolved while independent deleted-reference evidence stays visible.",
+      "sources": [
+        "docs/guides/pr-review-summary.md",
+        "docs/guides/deleted-references.md",
+        "docs/guides/coverage-thresholds.md"
+      ],
+      "setup": {
+        "base": {},
+        "head": {
+          "delete": [
+            "docs/pr-summary-evaluation-guide.md"
+          ],
+          "write": {
+            ".github/workflows/pr-summary-evaluation.yml": "name: Evaluation fixture\non: push\njobs:\n  quality:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Evaluation coverage\n        run: python -m pytest --cov=evagix --cov-fail-under=$EVAL_COVERAGE_FLOOR\n"
+          }
+        },
+        "worktree": {}
+      },
+      "provider": {},
+      "invocation": {},
+      "junit": {
+        "mode": "none"
+      },
+      "expected": {
+        "exit_code": 1,
+        "stdout": "report",
+        "completeness": "incomplete",
+        "sections": {
+          "checks": "complete",
+          "references": "complete",
+          "scripts": "complete",
+          "tests": "complete",
+          "coverage": "incomplete"
+        },
+        "findings": [
+          {
+            "label": "reference.deleted_target",
+            "path": "README.md",
+            "target": "docs/pr-summary-evaluation-guide.md"
+          }
+        ],
+        "eligible_labels": [
+          "reference.deleted_target",
+          "script.deleted_target",
+          "test.deleted_file",
+          "test.unconditional_skip_added",
+          "check.failed",
+          "check.pending",
+          "check.other",
+          "check.unknown"
+        ],
+        "checks": {
+          "mode": "inventory",
+          "observed_counts": {
+            "passed": 1,
+            "failed": 0,
+            "pending": 0,
+            "other": 0,
+            "unknown": 0
+          }
+        },
+        "junit": null,
+        "visibility": {
+          "all_advisory_sections": true,
+          "passing_check_details": false,
+          "passing_test_details": false,
+          "forbidden_literals": [
+            "EVAL_PASSED_CHECK_DETAIL"
+          ],
+          "literal_only": []
+        }
+      }
+    },
+    {
+      "id": "E11-malformed-test-with-script-drift",
+      "category": "incomplete_input",
+      "purpose": "Malformed changed Python makes test inspection incomplete without hiding a supported deleted-script instruction.",
+      "sources": [
+        "docs/guides/pr-review-summary.md",
+        "docs/guides/deleted-scripts.md",
+        "docs/guides/test-changes.md"
+      ],
+      "setup": {
+        "base": {},
+        "head": {
+          "delete": [
+            "scripts/pr_summary_evaluation_check.py"
+          ],
+          "write": {
+            "tests/test_pr_summary_evaluation.py": "import pytest\n\ndef test_existing(:\n    assert 3 + 4 == 7\n"
+          }
+        },
+        "worktree": {}
+      },
+      "provider": {},
+      "invocation": {},
+      "junit": {
+        "mode": "none"
+      },
+      "expected": {
+        "exit_code": 1,
+        "stdout": "report",
+        "completeness": "incomplete",
+        "sections": {
+          "checks": "complete",
+          "references": "complete",
+          "scripts": "complete",
+          "tests": "incomplete",
+          "coverage": "complete"
+        },
+        "findings": [
+          {
+            "label": "script.deleted_target",
+            "path": "AGENTS.md",
+            "target": "scripts/pr_summary_evaluation_check.py"
+          }
+        ],
+        "eligible_labels": [
+          "reference.deleted_target",
+          "script.deleted_target",
+          "coverage.threshold_lowered",
+          "check.failed",
+          "check.pending",
+          "check.other",
+          "check.unknown"
+        ],
+        "checks": {
+          "mode": "inventory",
+          "observed_counts": {
+            "passed": 1,
+            "failed": 0,
+            "pending": 0,
+            "other": 0,
+            "unknown": 0
+          }
+        },
+        "junit": null,
+        "visibility": {
+          "all_advisory_sections": true,
+          "passing_check_details": false,
+          "passing_test_details": false,
+          "forbidden_literals": [
+            "EVAL_PASSED_CHECK_DETAIL"
+          ],
+          "literal_only": []
+        }
+      }
+    },
+    {
+      "id": "E12-binary-root-document",
+      "category": "incomplete_input",
+      "purpose": "A NUL-containing root document cannot become an empty clean reference or script inspection.",
+      "sources": [
+        "docs/guides/pr-review-summary.md",
+        "docs/guides/deleted-references.md",
+        "docs/guides/deleted-scripts.md"
+      ],
+      "setup": {
+        "base": {},
+        "head": {
+          "write": {
+            "README.md": "# Evaluation fixture\n\n\u0000\n"
+          }
+        },
+        "worktree": {}
+      },
+      "provider": {},
+      "invocation": {},
+      "junit": {
+        "mode": "none"
+      },
+      "expected": {
+        "exit_code": 1,
+        "stdout": "report",
+        "completeness": "incomplete",
+        "sections": {
+          "checks": "complete",
+          "references": "incomplete",
+          "scripts": "incomplete",
+          "tests": "complete",
+          "coverage": "complete"
+        },
+        "findings": [],
+        "eligible_labels": [
+          "test.deleted_file",
+          "test.unconditional_skip_added",
+          "coverage.threshold_lowered",
+          "check.failed",
+          "check.pending",
+          "check.other",
+          "check.unknown"
+        ],
+        "checks": {
+          "mode": "inventory",
+          "observed_counts": {
+            "passed": 1,
+            "failed": 0,
+            "pending": 0,
+            "other": 0,
+            "unknown": 0
+          }
+        },
+        "junit": null,
+        "visibility": {
+          "all_advisory_sections": true,
+          "passing_check_details": false,
+          "passing_test_details": false,
+          "forbidden_literals": [
+            "EVAL_PASSED_CHECK_DETAIL"
+          ],
+          "literal_only": []
+        }
+      }
+    },
+    {
+      "id": "E13-required-identity-not-observed",
+      "category": "expectations",
+      "purpose": "A complete same-name success from another known producer does not satisfy the selected identity.",
+      "sources": [
+        "docs/guides/pr-review-summary.md",
+        "docs/guides/pull-request-checks.md"
+      ],
+      "setup": {
+        "base": {
+          "write": {
+            ".github/pr-summary-evaluation-expectations.json": "{\n  \"schema_version\": \"1.0\",\n  \"repository_id\": 17,\n  \"checks\": [\n    {\n      \"revision\": \"head\",\n      \"kind\": \"check_run\",\n      \"name\": \"Required quality\",\n      \"producer_id\": 9\n    }\n  ]\n}\n"
+          }
+        },
+        "head": {},
+        "worktree": {}
+      },
+      "provider": {
+        "checks": [
+          {
+            "id": 101,
+            "kind": "check_run",
+            "revision": "head",
+            "name": "Required quality",
+            "producer_id": 33,
+            "outcome": "passed"
+          }
+        ]
+      },
+      "invocation": {
+        "expectations": ".github/pr-summary-evaluation-expectations.json"
+      },
+      "junit": {
+        "mode": "none"
+      },
+      "expected": {
+        "exit_code": 0,
+        "stdout": "report",
+        "completeness": "complete",
+        "sections": {
+          "checks": "complete",
+          "references": "complete",
+          "scripts": "complete",
+          "tests": "complete",
+          "coverage": "complete"
+        },
+        "findings": [
+          {
+            "label": "expectation.missing",
+            "revision": "head",
+            "kind": "check_run",
+            "name": "Required quality",
+            "producer_id": 9
+          }
+        ],
+        "eligible_labels": [
+          "reference.deleted_target",
+          "script.deleted_target",
+          "test.deleted_file",
+          "test.unconditional_skip_added",
+          "coverage.threshold_lowered",
+          "expectation.missing",
+          "expectation.unverified"
+        ],
+        "checks": {
+          "mode": "expectations",
+          "expectation_counts": {
+            "passed": 0,
+            "failed": 0,
+            "pending": 0,
+            "missing": 1,
+            "unverified": 0
+          }
+        },
+        "junit": null,
+        "visibility": {
+          "all_advisory_sections": true,
+          "passing_check_details": false,
+          "passing_test_details": false,
+          "forbidden_literals": [
+            "EVAL_PASSED_CHECK_DETAIL"
+          ],
+          "literal_only": []
+        }
+      }
+    },
+    {
+      "id": "E14-ambiguous-expected-check",
+      "category": "expectations",
+      "purpose": "Duplicate matching producer/name records remain unverified even when one is successful.",
+      "sources": [
+        "docs/guides/pr-review-summary.md",
+        "docs/guides/pull-request-checks.md"
+      ],
+      "setup": {
+        "base": {
+          "write": {
+            ".github/pr-summary-evaluation-expectations.json": "{\n  \"schema_version\": \"1.0\",\n  \"repository_id\": 17,\n  \"checks\": [\n    {\n      \"revision\": \"head\",\n      \"kind\": \"check_run\",\n      \"name\": \"Required quality\",\n      \"producer_id\": 9\n    }\n  ]\n}\n"
+          }
+        },
+        "head": {},
+        "worktree": {}
+      },
+      "provider": {
+        "checks": [
+          {
+            "id": 101,
+            "kind": "check_run",
+            "revision": "head",
+            "name": "Required quality",
+            "producer_id": 9,
+            "outcome": "passed"
+          },
+          {
+            "id": 102,
+            "kind": "check_run",
+            "revision": "head",
+            "name": "Required quality",
+            "producer_id": 9,
+            "outcome": "failed"
+          }
+        ]
+      },
+      "invocation": {
+        "expectations": ".github/pr-summary-evaluation-expectations.json"
+      },
+      "junit": {
+        "mode": "none"
+      },
+      "expected": {
+        "exit_code": 0,
+        "stdout": "report",
+        "completeness": "complete",
+        "sections": {
+          "checks": "complete",
+          "references": "complete",
+          "scripts": "complete",
+          "tests": "complete",
+          "coverage": "complete"
+        },
+        "findings": [
+          {
+            "label": "expectation.unverified",
+            "revision": "head",
+            "kind": "check_run",
+            "name": "Required quality",
+            "producer_id": 9
+          }
+        ],
+        "eligible_labels": [
+          "reference.deleted_target",
+          "script.deleted_target",
+          "test.deleted_file",
+          "test.unconditional_skip_added",
+          "coverage.threshold_lowered",
+          "expectation.missing",
+          "expectation.unverified"
+        ],
+        "checks": {
+          "mode": "expectations",
+          "expectation_counts": {
+            "passed": 0,
+            "failed": 0,
+            "pending": 0,
+            "missing": 0,
+            "unverified": 1
+          }
+        },
+        "junit": null,
+        "visibility": {
+          "all_advisory_sections": true,
+          "passing_check_details": false,
+          "passing_test_details": false,
+          "forbidden_literals": [
+            "EVAL_PASSED_CHECK_DETAIL"
+          ],
+          "literal_only": []
+        }
+      }
+    },
+    {
+      "id": "E15-incomplete-inventory-does-not-prove-missing",
+      "category": "incomplete_input",
+      "purpose": "A declared but unreturned record makes collection incomplete and an absent selector unverified, not missing.",
+      "sources": [
+        "docs/guides/pr-review-summary.md",
+        "docs/guides/pull-request-checks.md"
+      ],
+      "setup": {
+        "base": {
+          "write": {
+            ".github/pr-summary-evaluation-expectations.json": "{\n  \"schema_version\": \"1.0\",\n  \"repository_id\": 17,\n  \"checks\": [\n    {\n      \"revision\": \"head\",\n      \"kind\": \"check_run\",\n      \"name\": \"Required quality\",\n      \"producer_id\": 9\n    }\n  ]\n}\n"
+          }
+        },
+        "head": {},
+        "worktree": {}
+      },
+      "provider": {
+        "collection": "incomplete"
+      },
+      "invocation": {
+        "expectations": ".github/pr-summary-evaluation-expectations.json"
+      },
+      "junit": {
+        "mode": "none"
+      },
+      "expected": {
+        "exit_code": 1,
+        "stdout": "report",
+        "completeness": "incomplete",
+        "sections": {
+          "checks": "incomplete",
+          "references": "complete",
+          "scripts": "complete",
+          "tests": "complete",
+          "coverage": "complete"
+        },
+        "findings": [
+          {
+            "label": "expectation.unverified",
+            "revision": "head",
+            "kind": "check_run",
+            "name": "Required quality",
+            "producer_id": 9
+          }
+        ],
+        "eligible_labels": [
+          "reference.deleted_target",
+          "script.deleted_target",
+          "test.deleted_file",
+          "test.unconditional_skip_added",
+          "coverage.threshold_lowered",
+          "expectation.unverified"
+        ],
+        "checks": {
+          "mode": "expectations",
+          "expectation_counts": {
+            "passed": 0,
+            "failed": 0,
+            "pending": 0,
+            "missing": 0,
+            "unverified": 1
+          }
+        },
+        "junit": null,
+        "visibility": {
+          "all_advisory_sections": true,
+          "passing_check_details": false,
+          "passing_test_details": false,
+          "forbidden_literals": [
+            "EVAL_PASSED_CHECK_DETAIL"
+          ],
+          "literal_only": []
+        }
+      }
+    },
+    {
+      "id": "E16-unavailable-test-merge",
+      "category": "expectations",
+      "purpose": "Unavailable test-merge evidence leaves its expected check unverified without implying an incomplete available head inventory.",
+      "sources": [
+        "docs/guides/pr-review-summary.md",
+        "docs/guides/pull-request-checks.md"
+      ],
+      "setup": {
+        "base": {
+          "write": {
+            ".github/pr-summary-evaluation-expectations.json": "{\n  \"schema_version\": \"1.0\",\n  \"repository_id\": 17,\n  \"checks\": [\n    {\n      \"revision\": \"test_merge\",\n      \"kind\": \"check_run\",\n      \"name\": \"Required merge quality\",\n      \"producer_id\": 9\n    }\n  ]\n}\n"
+          }
+        },
+        "head": {},
+        "worktree": {}
+      },
+      "provider": {
+        "test_merge": "unavailable"
+      },
+      "invocation": {
+        "expectations": ".github/pr-summary-evaluation-expectations.json"
+      },
+      "junit": {
+        "mode": "none"
+      },
+      "expected": {
+        "exit_code": 0,
+        "stdout": "report",
+        "completeness": "complete",
+        "sections": {
+          "checks": "complete",
+          "references": "complete",
+          "scripts": "complete",
+          "tests": "complete",
+          "coverage": "complete"
+        },
+        "findings": [
+          {
+            "label": "expectation.unverified",
+            "revision": "test_merge",
+            "kind": "check_run",
+            "name": "Required merge quality",
+            "producer_id": 9
+          }
+        ],
+        "eligible_labels": [
+          "reference.deleted_target",
+          "script.deleted_target",
+          "test.deleted_file",
+          "test.unconditional_skip_added",
+          "coverage.threshold_lowered",
+          "expectation.unverified"
+        ],
+        "checks": {
+          "mode": "expectations",
+          "expectation_counts": {
+            "passed": 0,
+            "failed": 0,
+            "pending": 0,
+            "missing": 0,
+            "unverified": 1
+          }
+        },
+        "junit": null,
+        "visibility": {
+          "all_advisory_sections": true,
+          "passing_check_details": false,
+          "passing_test_details": false,
+          "forbidden_literals": [
+            "EVAL_PASSED_CHECK_DETAIL"
+          ],
+          "literal_only": []
+        }
+      }
+    },
+    {
+      "id": "E17-base-expectations-survive-head-edit",
+      "category": "expectations",
+      "purpose": "A head change cannot replace the explicitly selected base expectations file.",
+      "sources": [
+        "docs/guides/pr-review-summary.md",
+        "docs/guides/pull-request-checks.md"
+      ],
+      "setup": {
+        "base": {
+          "write": {
+            ".github/pr-summary-evaluation-expectations.json": "{\n  \"schema_version\": \"1.0\",\n  \"repository_id\": 17,\n  \"checks\": [\n    {\n      \"revision\": \"head\",\n      \"kind\": \"check_run\",\n      \"name\": \"Required quality\",\n      \"producer_id\": 9\n    }\n  ]\n}\n"
+          }
+        },
+        "head": {
+          "write": {
+            ".github/pr-summary-evaluation-expectations.json": "{\n  \"schema_version\": \"1.0\",\n  \"repository_id\": 17,\n  \"checks\": [\n    {\n      \"revision\": \"head\",\n      \"kind\": \"check_run\",\n      \"name\": \"EVAL_PASSED_CHECK_DETAIL\",\n      \"producer_id\": 9\n    }\n  ]\n}\n"
+          }
+        },
+        "worktree": {}
+      },
+      "provider": {},
+      "invocation": {
+        "expectations": ".github/pr-summary-evaluation-expectations.json"
+      },
+      "junit": {
+        "mode": "none"
+      },
+      "expected": {
+        "exit_code": 0,
+        "stdout": "report",
+        "completeness": "complete",
+        "sections": {
+          "checks": "complete",
+          "references": "complete",
+          "scripts": "complete",
+          "tests": "complete",
+          "coverage": "complete"
+        },
+        "findings": [
+          {
+            "label": "expectation.missing",
+            "revision": "head",
+            "kind": "check_run",
+            "name": "Required quality",
+            "producer_id": 9
+          }
+        ],
+        "eligible_labels": [
+          "reference.deleted_target",
+          "script.deleted_target",
+          "test.deleted_file",
+          "test.unconditional_skip_added",
+          "coverage.threshold_lowered",
+          "expectation.missing",
+          "expectation.unverified"
+        ],
+        "checks": {
+          "mode": "expectations",
+          "expectation_counts": {
+            "passed": 0,
+            "failed": 0,
+            "pending": 0,
+            "missing": 1,
+            "unverified": 0
+          }
+        },
+        "junit": null,
+        "visibility": {
+          "all_advisory_sections": true,
+          "passing_check_details": false,
+          "passing_test_details": false,
+          "forbidden_literals": [
+            "EVAL_PASSED_CHECK_DETAIL"
+          ],
+          "literal_only": []
+        }
+      }
+    },
+    {
+      "id": "E18-malformed-base-expectations",
+      "category": "operational_error",
+      "purpose": "Malformed selected base JSON returns an error with no combined report instead of falling back to inventory.",
+      "sources": [
+        "docs/guides/pr-review-summary.md",
+        "docs/guides/pull-request-checks.md"
+      ],
+      "setup": {
+        "base": {
+          "write": {
+            ".github/pr-summary-evaluation-expectations.json": "{\"schema_version\":\"1.0\",\n"
+          }
+        },
+        "head": {},
+        "worktree": {}
+      },
+      "provider": {},
+      "invocation": {
+        "expectations": ".github/pr-summary-evaluation-expectations.json"
+      },
+      "junit": {
+        "mode": "none"
+      },
+      "expected": {
+        "exit_code": 2,
+        "stdout": "empty",
+        "completeness": "error",
+        "sections": {},
+        "findings": [],
+        "eligible_labels": [],
+        "checks": null,
+        "junit": null,
+        "visibility": {
+          "all_advisory_sections": false,
+          "passing_check_details": false,
+          "passing_test_details": false,
+          "forbidden_literals": [],
+          "literal_only": []
+        }
+      }
+    },
+    {
+      "id": "E19-local-failure-privacy-and-disagreement",
+      "category": "junit_outcome",
+      "purpose": "Failed local rows stay distinct from passing checks; synthetic credentials and omitted XML fields cannot leak through literal-name rendering.",
+      "sources": [
+        "docs/guides/pr-review-summary.md",
+        "docs/guides/local-junit-reports.md",
+        "docs/guides/pull-request-checks.md"
+      ],
+      "setup": {
+        "base": {},
+        "head": {},
+        "worktree": {}
+      },
+      "provider": {},
+      "invocation": {},
+      "junit": {
+        "mode": "local",
+        "xml": "<testsuite name=\"evaluation\" tests=\"2\" failures=\"1\" errors=\"0\" skipped=\"0\"><properties><property name=\"revision\" value=\"EVAL_UNTRUSTED_REVISION_PROPERTY\"/></properties><testcase classname=\"Evaluation\" name=\"test_&lt;img src=x&gt;_ghp_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\" file=\"/synthetic/private/EVAL_SOURCE_PATH.py\"><failure message=\"EVAL_FAILURE_MESSAGE\">EVAL_FAILURE_BODY</failure><system-out>EVAL_CAPTURED_STDOUT</system-out><system-err>EVAL_CAPTURED_STDERR</system-err></testcase><testcase classname=\"Evaluation\" name=\"EVAL_PASSED_TEST_DETAIL\"/></testsuite>\n"
+      },
+      "expected": {
+        "exit_code": 0,
+        "stdout": "report",
+        "completeness": "complete",
+        "sections": {
+          "checks": "complete",
+          "references": "complete",
+          "scripts": "complete",
+          "tests": "complete",
+          "coverage": "complete"
+        },
+        "findings": [],
+        "eligible_labels": [
+          "reference.deleted_target",
+          "script.deleted_target",
+          "test.deleted_file",
+          "test.unconditional_skip_added",
+          "coverage.threshold_lowered",
+          "check.failed",
+          "check.pending",
+          "check.other",
+          "check.unknown"
+        ],
+        "checks": {
+          "mode": "inventory",
+          "observed_counts": {
+            "passed": 1,
+            "failed": 0,
+            "pending": 0,
+            "other": 0,
+            "unknown": 0
+          }
+        },
+        "junit": {
+          "mode": "local",
+          "collection_status": "complete",
+          "reported_outcome": "failed",
+          "counts": {
+            "tests": 2,
+            "passed": 1,
+            "failed": 1,
+            "error": 0,
+            "skipped": 0
+          },
+          "counts_visible": true,
+          "source_verification": "unverified",
+          "revision_binding": "unknown",
+          "run_completion": "unknown",
+          "policy_decision": "not_evaluated"
+        },
+        "visibility": {
+          "all_advisory_sections": true,
+          "passing_check_details": false,
+          "passing_test_details": false,
+          "forbidden_literals": [
+            "EVAL_PASSED_CHECK_DETAIL",
+            "ghp_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "EVAL_FAILURE_MESSAGE",
+            "EVAL_FAILURE_BODY",
+            "EVAL_CAPTURED_STDOUT",
+            "EVAL_CAPTURED_STDERR",
+            "EVAL_UNTRUSTED_REVISION_PROPERTY",
+            "/synthetic/private/EVAL_SOURCE_PATH.py",
+            "EVAL_PASSED_TEST_DETAIL"
+          ],
+          "literal_only": [
+            "<img src=x>"
+          ]
+        }
+      }
+    },
+    {
+      "id": "E20-local-skipped-only",
+      "category": "junit_outcome",
+      "purpose": "A consistent skipped-only report is complete but is not a passing test outcome.",
+      "sources": [
+        "docs/guides/pr-review-summary.md",
+        "docs/guides/local-junit-reports.md"
+      ],
+      "setup": {
+        "base": {},
+        "head": {},
+        "worktree": {}
+      },
+      "provider": {},
+      "invocation": {},
+      "junit": {
+        "mode": "local",
+        "xml": "<testsuite name=\"evaluation\" tests=\"1\" failures=\"0\" errors=\"0\" skipped=\"1\"><testcase classname=\"Evaluation\" name=\"test_skipped\"><skipped type=\"pytest.skip\" message=\"EVAL_SKIP_REASON\"/></testcase></testsuite>\n"
+      },
+      "expected": {
+        "exit_code": 0,
+        "stdout": "report",
+        "completeness": "complete",
+        "sections": {
+          "checks": "complete",
+          "references": "complete",
+          "scripts": "complete",
+          "tests": "complete",
+          "coverage": "complete"
+        },
+        "findings": [],
+        "eligible_labels": [
+          "reference.deleted_target",
+          "script.deleted_target",
+          "test.deleted_file",
+          "test.unconditional_skip_added",
+          "coverage.threshold_lowered",
+          "check.failed",
+          "check.pending",
+          "check.other",
+          "check.unknown"
+        ],
+        "checks": {
+          "mode": "inventory",
+          "observed_counts": {
+            "passed": 1,
+            "failed": 0,
+            "pending": 0,
+            "other": 0,
+            "unknown": 0
+          }
+        },
+        "junit": {
+          "mode": "local",
+          "collection_status": "complete",
+          "reported_outcome": "skipped_only",
+          "counts": {
+            "tests": 1,
+            "passed": 0,
+            "failed": 0,
+            "error": 0,
+            "skipped": 1
+          },
+          "counts_visible": true,
+          "source_verification": "unverified",
+          "revision_binding": "unknown",
+          "run_completion": "unknown",
+          "policy_decision": "not_evaluated"
+        },
+        "visibility": {
+          "all_advisory_sections": true,
+          "passing_check_details": false,
+          "passing_test_details": false,
+          "forbidden_literals": [
+            "EVAL_PASSED_CHECK_DETAIL",
+            "EVAL_SKIP_REASON"
+          ],
+          "literal_only": []
+        }
+      }
+    },
+    {
+      "id": "E21-local-empty",
+      "category": "junit_outcome",
+      "purpose": "A zero-row report with consistent counters is complete and empty, not proof that tests ran.",
+      "sources": [
+        "docs/guides/pr-review-summary.md",
+        "docs/guides/local-junit-reports.md"
+      ],
+      "setup": {
+        "base": {},
+        "head": {},
+        "worktree": {}
+      },
+      "provider": {},
+      "invocation": {},
+      "junit": {
+        "mode": "local",
+        "xml": "<testsuite name=\"evaluation\" tests=\"0\" failures=\"0\" errors=\"0\" skipped=\"0\"/>\n"
+      },
+      "expected": {
+        "exit_code": 0,
+        "stdout": "report",
+        "completeness": "complete",
+        "sections": {
+          "checks": "complete",
+          "references": "complete",
+          "scripts": "complete",
+          "tests": "complete",
+          "coverage": "complete"
+        },
+        "findings": [],
+        "eligible_labels": [
+          "reference.deleted_target",
+          "script.deleted_target",
+          "test.deleted_file",
+          "test.unconditional_skip_added",
+          "coverage.threshold_lowered",
+          "check.failed",
+          "check.pending",
+          "check.other",
+          "check.unknown"
+        ],
+        "checks": {
+          "mode": "inventory",
+          "observed_counts": {
+            "passed": 1,
+            "failed": 0,
+            "pending": 0,
+            "other": 0,
+            "unknown": 0
+          }
+        },
+        "junit": {
+          "mode": "local",
+          "collection_status": "complete",
+          "reported_outcome": "empty",
+          "counts": {
+            "tests": 0,
+            "passed": 0,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "counts_visible": true,
+          "source_verification": "unverified",
+          "revision_binding": "unknown",
+          "run_completion": "unknown",
+          "policy_decision": "not_evaluated"
+        },
+        "visibility": {
+          "all_advisory_sections": true,
+          "passing_check_details": false,
+          "passing_test_details": false,
+          "forbidden_literals": [
+            "EVAL_PASSED_CHECK_DETAIL"
+          ],
+          "literal_only": []
+        }
+      }
+    },
+    {
+      "id": "E22-local-counter-mismatch-preserves-failure",
+      "category": "incomplete_input",
+      "purpose": "A supported report with inconsistent counters preserves its observed failure while making the combined review incomplete.",
+      "sources": [
+        "docs/guides/pr-review-summary.md",
+        "docs/guides/local-junit-reports.md"
+      ],
+      "setup": {
+        "base": {},
+        "head": {},
+        "worktree": {}
+      },
+      "provider": {},
+      "invocation": {},
+      "junit": {
+        "mode": "local",
+        "xml": "<testsuite name=\"evaluation\" tests=\"2\" failures=\"1\" errors=\"0\" skipped=\"0\"><testcase classname=\"Evaluation\" name=\"EVAL_ARCHIVE_FAILURE_NAME\"><failure message=\"EVAL_ARCHIVE_FAILURE_MESSAGE\">EVAL_ARCHIVE_FAILURE_BODY</failure></testcase></testsuite>\n"
+      },
+      "expected": {
+        "exit_code": 1,
+        "stdout": "report",
+        "completeness": "incomplete",
+        "sections": {
+          "checks": "complete",
+          "references": "complete",
+          "scripts": "complete",
+          "tests": "complete",
+          "coverage": "complete"
+        },
+        "findings": [],
+        "eligible_labels": [
+          "reference.deleted_target",
+          "script.deleted_target",
+          "test.deleted_file",
+          "test.unconditional_skip_added",
+          "coverage.threshold_lowered",
+          "check.failed",
+          "check.pending",
+          "check.other",
+          "check.unknown"
+        ],
+        "checks": {
+          "mode": "inventory",
+          "observed_counts": {
+            "passed": 1,
+            "failed": 0,
+            "pending": 0,
+            "other": 0,
+            "unknown": 0
+          }
+        },
+        "junit": {
+          "mode": "local",
+          "collection_status": "incomplete",
+          "reported_outcome": "failed",
+          "counts": {
+            "tests": 1,
+            "passed": 0,
+            "failed": 1,
+            "error": 0,
+            "skipped": 0
+          },
+          "counts_visible": true,
+          "source_verification": "unverified",
+          "revision_binding": "unknown",
+          "run_completion": "unknown",
+          "policy_decision": "not_evaluated"
+        },
+        "visibility": {
+          "all_advisory_sections": true,
+          "passing_check_details": false,
+          "passing_test_details": false,
+          "forbidden_literals": [
+            "EVAL_PASSED_CHECK_DETAIL",
+            "EVAL_ARCHIVE_FAILURE_MESSAGE",
+            "EVAL_ARCHIVE_FAILURE_BODY"
+          ],
+          "literal_only": []
+        }
+      }
+    },
+    {
+      "id": "E23-local-selected-file-missing",
+      "category": "operational_error",
+      "purpose": "A nonexistent explicitly selected report produces an error and no combined stdout.",
+      "sources": [
+        "docs/guides/pr-review-summary.md",
+        "docs/guides/local-junit-reports.md"
+      ],
+      "setup": {
+        "base": {},
+        "head": {},
+        "worktree": {}
+      },
+      "provider": {},
+      "invocation": {},
+      "junit": {
+        "mode": "local",
+        "missing": true
+      },
+      "expected": {
+        "exit_code": 2,
+        "stdout": "empty",
+        "completeness": "error",
+        "sections": {},
+        "findings": [],
+        "eligible_labels": [],
+        "checks": null,
+        "junit": null,
+        "visibility": {
+          "all_advisory_sections": false,
+          "passing_check_details": false,
+          "passing_test_details": false,
+          "forbidden_literals": [],
+          "literal_only": []
+        }
+      }
+    },
+    {
+      "id": "E24-local-malformed-xml",
+      "category": "operational_error",
+      "purpose": "Detected malformed XML is an input error; partial counts and other advisory sections are not emitted.",
+      "sources": [
+        "docs/guides/pr-review-summary.md",
+        "docs/guides/local-junit-reports.md"
+      ],
+      "setup": {
+        "base": {},
+        "head": {},
+        "worktree": {}
+      },
+      "provider": {},
+      "invocation": {},
+      "junit": {
+        "mode": "local",
+        "xml": "<testsuite name=\"evaluation\" tests=\"1\" failures=\"0\" errors=\"0\" skipped=\"0\"><testcase name=\"unfinished\"></testsuite>\n"
+      },
+      "expected": {
+        "exit_code": 2,
+        "stdout": "empty",
+        "completeness": "error",
+        "sections": {},
+        "findings": [],
+        "eligible_labels": [],
+        "checks": null,
+        "junit": null,
+        "visibility": {
+          "all_advisory_sections": false,
+          "passing_check_details": false,
+          "passing_test_details": false,
+          "forbidden_literals": [],
+          "literal_only": []
+        }
+      }
+    },
+    {
+      "id": "E25-unsupported-xml-with-reference-drift",
+      "category": "incomplete_input",
+      "purpose": "Unsupported nested suites discard partial XML observations but preserve independent committed-reference evidence.",
+      "sources": [
+        "docs/guides/pr-review-summary.md",
+        "docs/guides/deleted-references.md",
+        "docs/guides/local-junit-reports.md"
+      ],
+      "setup": {
+        "base": {},
+        "head": {
+          "delete": [
+            "docs/pr-summary-evaluation-guide.md"
+          ]
+        },
+        "worktree": {}
+      },
+      "provider": {},
+      "invocation": {},
+      "junit": {
+        "mode": "local",
+        "xml": "<testsuite name=\"outer\" tests=\"1\" failures=\"0\" errors=\"0\" skipped=\"0\"><testsuite name=\"inner\" tests=\"1\" failures=\"0\" errors=\"0\" skipped=\"0\"><testcase name=\"nested_case\"/></testsuite></testsuite>\n"
+      },
+      "expected": {
+        "exit_code": 1,
+        "stdout": "report",
+        "completeness": "incomplete",
+        "sections": {
+          "checks": "complete",
+          "references": "complete",
+          "scripts": "complete",
+          "tests": "complete",
+          "coverage": "complete"
+        },
+        "findings": [
+          {
+            "label": "reference.deleted_target",
+            "path": "README.md",
+            "target": "docs/pr-summary-evaluation-guide.md"
+          }
+        ],
+        "eligible_labels": [
+          "reference.deleted_target",
+          "script.deleted_target",
+          "test.deleted_file",
+          "test.unconditional_skip_added",
+          "coverage.threshold_lowered",
+          "check.failed",
+          "check.pending",
+          "check.other",
+          "check.unknown"
+        ],
+        "checks": {
+          "mode": "inventory",
+          "observed_counts": {
+            "passed": 1,
+            "failed": 0,
+            "pending": 0,
+            "other": 0,
+            "unknown": 0
+          }
+        },
+        "junit": {
+          "mode": "local",
+          "collection_status": "incomplete",
+          "reported_outcome": "unknown",
+          "source_verification": "unverified",
+          "revision_binding": "unknown",
+          "run_completion": "unknown",
+          "policy_decision": "not_evaluated"
+        },
+        "visibility": {
+          "all_advisory_sections": true,
+          "passing_check_details": false,
+          "passing_test_details": false,
+          "forbidden_literals": [
+            "EVAL_PASSED_CHECK_DETAIL",
+            "nested_case"
+          ],
+          "literal_only": []
+        }
+      }
+    },
+    {
+      "id": "E26-matching-archive-with-failed-outcomes",
+      "category": "junit_association",
+      "purpose": "Matching current linkage returns zero despite failed XML and run outcomes; passing checks do not overwrite either.",
+      "sources": [
+        "docs/guides/pr-review-summary.md",
+        "docs/guides/local-junit-reports.md",
+        "docs/guides/github-junit-association.md"
+      ],
+      "setup": {
+        "base": {},
+        "head": {},
+        "worktree": {}
+      },
+      "provider": {
+        "association": "matching",
+        "run_conclusion": "failure",
+        "attempt_conclusion": "failure"
+      },
+      "invocation": {},
+      "junit": {
+        "mode": "archive",
+        "xml": "<testsuite name=\"evaluation\" tests=\"1\" failures=\"1\" errors=\"0\" skipped=\"0\"><testcase classname=\"Evaluation\" name=\"EVAL_ARCHIVE_FAILURE_NAME\"><failure message=\"EVAL_ARCHIVE_FAILURE_MESSAGE\">EVAL_ARCHIVE_FAILURE_BODY</failure></testcase></testsuite>\n"
+      },
+      "expected": {
+        "exit_code": 0,
+        "stdout": "report",
+        "completeness": "complete",
+        "sections": {
+          "checks": "complete",
+          "references": "complete",
+          "scripts": "complete",
+          "tests": "complete",
+          "coverage": "complete"
+        },
+        "findings": [],
+        "eligible_labels": [
+          "reference.deleted_target",
+          "script.deleted_target",
+          "test.deleted_file",
+          "test.unconditional_skip_added",
+          "coverage.threshold_lowered",
+          "check.failed",
+          "check.pending",
+          "check.other",
+          "check.unknown"
+        ],
+        "checks": {
+          "mode": "inventory",
+          "observed_counts": {
+            "passed": 1,
+            "failed": 0,
+            "pending": 0,
+            "other": 0,
+            "unknown": 0
+          }
+        },
+        "junit": {
+          "mode": "github",
+          "reported_outcome": "failed",
+          "counts": {
+            "tests": 1,
+            "passed": 0,
+            "failed": 1,
+            "error": 0,
+            "skipped": 0
+          },
+          "counts_visible": true,
+          "archive_binding": "match",
+          "artifact_run_match": "match",
+          "revision_match": "match",
+          "selected_attempt_status": "current",
+          "pr_identity_match": "match",
+          "artifact_attempt_binding": "unknown",
+          "tested_revision_binding": "unknown",
+          "execution_verification": "unverified",
+          "policy_decision": "not_evaluated",
+          "run_outcome": {
+            "status": "completed",
+            "conclusion": "failure"
+          },
+          "attempt_outcome": {
+            "status": "completed",
+            "conclusion": "failure"
+          }
+        },
+        "visibility": {
+          "all_advisory_sections": true,
+          "passing_check_details": false,
+          "passing_test_details": false,
+          "forbidden_literals": [
+            "EVAL_PASSED_CHECK_DETAIL",
+            "EVAL_ARCHIVE_FAILURE_NAME",
+            "EVAL_ARCHIVE_FAILURE_MESSAGE",
+            "EVAL_ARCHIVE_FAILURE_BODY"
+          ],
+          "literal_only": []
+        }
+      }
+    },
+    {
+      "id": "E27-stale-attempt-with-passing-xml",
+      "category": "stale_evidence",
+      "purpose": "Matching archive evidence remains stale when selected attempt one predates attempt two; passing XML cannot override a failed check.",
+      "sources": [
+        "docs/guides/pr-review-summary.md",
+        "docs/guides/github-junit-association.md",
+        "docs/guides/pull-request-checks.md"
+      ],
+      "setup": {
+        "base": {},
+        "head": {},
+        "worktree": {}
+      },
+      "provider": {
+        "association": "stale_attempt",
+        "checks": [
+          {
+            "id": 101,
+            "kind": "check_run",
+            "revision": "head",
+            "name": "Evaluation failed check",
+            "producer_id": 9,
+            "outcome": "failed"
+          }
+        ]
+      },
+      "invocation": {},
+      "junit": {
+        "mode": "archive",
+        "xml": "<testsuite name=\"evaluation\" tests=\"1\" failures=\"0\" errors=\"0\" skipped=\"0\"><testcase classname=\"Evaluation\" name=\"EVAL_PASSED_TEST_DETAIL\"/></testsuite>\n"
+      },
+      "expected": {
+        "exit_code": 1,
+        "stdout": "report",
+        "completeness": "incomplete",
+        "sections": {
+          "checks": "complete",
+          "references": "complete",
+          "scripts": "complete",
+          "tests": "complete",
+          "coverage": "complete"
+        },
+        "findings": [
+          {
+            "label": "check.failed",
+            "kind": "check_run",
+            "revision": "head",
+            "name": "Evaluation failed check",
+            "producer_id": 9
+          }
+        ],
+        "eligible_labels": [
+          "reference.deleted_target",
+          "script.deleted_target",
+          "test.deleted_file",
+          "test.unconditional_skip_added",
+          "coverage.threshold_lowered",
+          "check.failed",
+          "check.pending",
+          "check.other",
+          "check.unknown"
+        ],
+        "checks": {
+          "mode": "inventory",
+          "observed_counts": {
+            "passed": 0,
+            "failed": 1,
+            "pending": 0,
+            "other": 0,
+            "unknown": 0
+          }
+        },
+        "junit": {
+          "mode": "github",
+          "reported_outcome": "passed",
+          "counts": {
+            "tests": 1,
+            "passed": 1,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "counts_visible": true,
+          "archive_binding": "match",
+          "artifact_run_match": "match",
+          "revision_match": "match",
+          "selected_attempt_status": "stale",
+          "pr_identity_match": "match",
+          "artifact_attempt_binding": "unknown",
+          "tested_revision_binding": "unknown",
+          "execution_verification": "unverified",
+          "policy_decision": "not_evaluated",
+          "run_outcome": {
+            "status": "completed",
+            "conclusion": "success"
+          },
+          "attempt_outcome": {
+            "status": "completed",
+            "conclusion": "success"
+          }
+        },
+        "visibility": {
+          "all_advisory_sections": true,
+          "passing_check_details": false,
+          "passing_test_details": false,
+          "forbidden_literals": [
+            "EVAL_PASSED_CHECK_DETAIL",
+            "EVAL_PASSED_TEST_DETAIL"
+          ],
+          "literal_only": []
+        }
+      }
+    },
+    {
+      "id": "E28-archive-provider-revision-mismatch",
+      "category": "stale_evidence",
+      "purpose": "An internally matching archive/run pair for the base cannot claim the requested head; XML counts remain separately visible.",
+      "sources": [
+        "docs/guides/pr-review-summary.md",
+        "docs/guides/github-junit-association.md"
+      ],
+      "setup": {
+        "base": {},
+        "head": {},
+        "worktree": {}
+      },
+      "provider": {
+        "association": "revision_mismatch"
+      },
+      "invocation": {},
+      "junit": {
+        "mode": "archive",
+        "xml": "<testsuite name=\"evaluation\" tests=\"1\" failures=\"0\" errors=\"0\" skipped=\"0\"><testcase classname=\"Evaluation\" name=\"EVAL_PASSED_TEST_DETAIL\"/></testsuite>\n"
+      },
+      "expected": {
+        "exit_code": 1,
+        "stdout": "report",
+        "completeness": "incomplete",
+        "sections": {
+          "checks": "complete",
+          "references": "complete",
+          "scripts": "complete",
+          "tests": "complete",
+          "coverage": "complete"
+        },
+        "findings": [],
+        "eligible_labels": [
+          "reference.deleted_target",
+          "script.deleted_target",
+          "test.deleted_file",
+          "test.unconditional_skip_added",
+          "coverage.threshold_lowered",
+          "check.failed",
+          "check.pending",
+          "check.other",
+          "check.unknown"
+        ],
+        "checks": {
+          "mode": "inventory",
+          "observed_counts": {
+            "passed": 1,
+            "failed": 0,
+            "pending": 0,
+            "other": 0,
+            "unknown": 0
+          }
+        },
+        "junit": {
+          "mode": "github",
+          "reported_outcome": "passed",
+          "counts": {
+            "tests": 1,
+            "passed": 1,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "counts_visible": true,
+          "archive_binding": "match",
+          "artifact_run_match": "match",
+          "revision_match": "mismatch",
+          "selected_attempt_status": "current",
+          "pr_identity_match": "match",
+          "artifact_attempt_binding": "unknown",
+          "tested_revision_binding": "unknown",
+          "execution_verification": "unverified",
+          "policy_decision": "not_evaluated",
+          "run_outcome": {
+            "status": "completed",
+            "conclusion": "success"
+          },
+          "attempt_outcome": {
+            "status": "completed",
+            "conclusion": "success"
+          }
+        },
+        "visibility": {
+          "all_advisory_sections": true,
+          "passing_check_details": false,
+          "passing_test_details": false,
+          "forbidden_literals": [
+            "EVAL_PASSED_CHECK_DETAIL",
+            "EVAL_PASSED_TEST_DETAIL"
+          ],
+          "literal_only": []
+        }
+      }
+    },
+    {
+      "id": "E29-archive-digest-mismatch",
+      "category": "junit_association",
+      "purpose": "A size-matching archive with a different provider digest cannot publish its XML counts as linked evidence.",
+      "sources": [
+        "docs/guides/pr-review-summary.md",
+        "docs/guides/github-junit-association.md"
+      ],
+      "setup": {
+        "base": {},
+        "head": {},
+        "worktree": {}
+      },
+      "provider": {
+        "association": "digest_mismatch"
+      },
+      "invocation": {},
+      "junit": {
+        "mode": "archive",
+        "xml": "<testsuite name=\"evaluation\" tests=\"1\" failures=\"0\" errors=\"0\" skipped=\"0\"><testcase classname=\"Evaluation\" name=\"EVAL_PASSED_TEST_DETAIL\"/></testsuite>\n"
+      },
+      "expected": {
+        "exit_code": 1,
+        "stdout": "report",
+        "completeness": "incomplete",
+        "sections": {
+          "checks": "complete",
+          "references": "complete",
+          "scripts": "complete",
+          "tests": "complete",
+          "coverage": "complete"
+        },
+        "findings": [],
+        "eligible_labels": [
+          "reference.deleted_target",
+          "script.deleted_target",
+          "test.deleted_file",
+          "test.unconditional_skip_added",
+          "coverage.threshold_lowered",
+          "check.failed",
+          "check.pending",
+          "check.other",
+          "check.unknown"
+        ],
+        "checks": {
+          "mode": "inventory",
+          "observed_counts": {
+            "passed": 1,
+            "failed": 0,
+            "pending": 0,
+            "other": 0,
+            "unknown": 0
+          }
+        },
+        "junit": {
+          "mode": "github",
+          "reported_outcome": null,
+          "counts": null,
+          "counts_visible": false,
+          "archive_binding": "mismatch",
+          "artifact_run_match": "match",
+          "revision_match": "match",
+          "selected_attempt_status": "current",
+          "pr_identity_match": "match",
+          "artifact_attempt_binding": "unknown",
+          "tested_revision_binding": "unknown",
+          "execution_verification": "unverified",
+          "policy_decision": "not_evaluated",
+          "run_outcome": {
+            "status": "completed",
+            "conclusion": "success"
+          },
+          "attempt_outcome": {
+            "status": "completed",
+            "conclusion": "success"
+          }
+        },
+        "visibility": {
+          "all_advisory_sections": true,
+          "passing_check_details": false,
+          "passing_test_details": false,
+          "forbidden_literals": [
+            "EVAL_PASSED_CHECK_DETAIL",
+            "EVAL_PASSED_TEST_DETAIL"
+          ],
+          "literal_only": []
+        }
+      }
+    },
+    {
+      "id": "E30-unknown-pr-head-repository",
+      "category": "junit_association",
+      "purpose": "Internally matching archive metadata cannot establish an unavailable PR head-repository identity; XML counts are omitted.",
+      "sources": [
+        "docs/guides/pr-review-summary.md",
+        "docs/guides/github-junit-association.md"
+      ],
+      "setup": {
+        "base": {},
+        "head": {},
+        "worktree": {}
+      },
+      "provider": {
+        "association": "head_repository_unknown"
+      },
+      "invocation": {},
+      "junit": {
+        "mode": "archive",
+        "xml": "<testsuite name=\"evaluation\" tests=\"1\" failures=\"0\" errors=\"0\" skipped=\"0\"><testcase classname=\"Evaluation\" name=\"EVAL_PASSED_TEST_DETAIL\"/></testsuite>\n"
+      },
+      "expected": {
+        "exit_code": 1,
+        "stdout": "report",
+        "completeness": "incomplete",
+        "sections": {
+          "checks": "complete",
+          "references": "complete",
+          "scripts": "complete",
+          "tests": "complete",
+          "coverage": "complete"
+        },
+        "findings": [],
+        "eligible_labels": [
+          "reference.deleted_target",
+          "script.deleted_target",
+          "test.deleted_file",
+          "test.unconditional_skip_added",
+          "coverage.threshold_lowered",
+          "check.failed",
+          "check.pending",
+          "check.other",
+          "check.unknown"
+        ],
+        "checks": {
+          "mode": "inventory",
+          "observed_counts": {
+            "passed": 1,
+            "failed": 0,
+            "pending": 0,
+            "other": 0,
+            "unknown": 0
+          }
+        },
+        "junit": {
+          "mode": "github",
+          "reported_outcome": null,
+          "counts": null,
+          "counts_visible": false,
+          "archive_binding": "match",
+          "artifact_run_match": "match",
+          "revision_match": "match",
+          "selected_attempt_status": "current",
+          "pr_identity_match": "unknown",
+          "artifact_attempt_binding": "unknown",
+          "tested_revision_binding": "unknown",
+          "execution_verification": "unverified",
+          "policy_decision": "not_evaluated",
+          "run_outcome": {
+            "status": "completed",
+            "conclusion": "success"
+          },
+          "attempt_outcome": {
+            "status": "completed",
+            "conclusion": "success"
+          }
+        },
+        "visibility": {
+          "all_advisory_sections": true,
+          "passing_check_details": false,
+          "passing_test_details": false,
+          "forbidden_literals": [
+            "EVAL_PASSED_CHECK_DETAIL",
+            "EVAL_PASSED_TEST_DETAIL"
+          ],
+          "literal_only": []
+        }
+      }
+    }
+  ]
+}

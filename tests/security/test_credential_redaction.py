@@ -9,6 +9,34 @@ from evagix.command_safety import scan_command_values
 from evagix.security.redaction import REDACTION_MARKER, redact_sensitive_text
 
 
+@pytest.mark.parametrize("token_prefix", ["ghp_", "gho_", "ghu_", "ghs_", "ghr_", "github_pat_"])
+@pytest.mark.parametrize("label_prefix", ["_", "test__"])
+def test_github_token_after_underscore_is_redacted_without_losing_context(token_prefix: str, label_prefix: str) -> None:
+    secret = token_prefix + "A" * 36
+    raw = f"{label_prefix}{secret}. failed"
+    redacted = redact_sensitive_text(raw)
+    assert redacted == f"{label_prefix}{REDACTION_MARKER}. failed"
+    assert secret not in redacted
+    assert redact_sensitive_text(redacted) == redacted
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        "test_ghp_example",
+        "test_ghp_" + "A" * 19,
+        "test_github_pat_" + "A" * 19,
+        "test_ghx_" + "A" * 36,
+        "letterghp_" + "A" * 36,
+        "7ghp_" + "A" * 36,
+        "\u00e9ghp_" + "A" * 36,
+        "\u0645ghp_" + "A" * 36,
+    ],
+)
+def test_github_underscore_boundary_preserves_other_identifiers(raw: str) -> None:
+    assert redact_sensitive_text(raw) == raw
+
+
 @pytest.mark.parametrize(
     "raw",
     [

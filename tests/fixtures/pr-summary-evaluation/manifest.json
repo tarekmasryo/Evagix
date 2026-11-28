@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "corpus_id": "evagix-pr-summary-evaluation-v1",
+  "state": "frozen_before_evaluation",
+  "source_commit": "2d29510c3c4fd3ebc75b438e3ddd7ac831754902",
+  "case_count": 30,
+  "oracle_basis": "Public specification only; implementation, existing tests, evaluator code and evaluation results were not consulted.",
+  "files": {
+    "cases-v1.json": {
+      "sha256": "1040b268b948b9226e73140399ebd0d993868c2499ae0fdf28b4bb80ce5c34c2",
+      "bytes": 76656
+    },
+    "README.md": {
+      "sha256": "eaec574ad0cd8fdc370eb7dd3a29dfbb456d25d49595f7d66931b98a4d5d8ed8",
+      "bytes": 13655
+    }
+  },
+  "specification_files": {
+    "docs/guides/pr-review-summary.md": {
+      "sha256": "2b9ab8c55a3f4ff9cd0f8b914ad5ee29d2719eaf781677ad7199f9606a8a81ea",
+      "bytes": 23442
+    },
+    "docs/guides/deleted-references.md": {
+      "sha256": "9d0287421756bb12e2a1369e95f58e6b400b849e3c0ac5fe312026571d9461cc",
+      "bytes": 4794
+    },
+    "docs/guides/deleted-scripts.md": {
+      "sha256": "a998ca8b772e8b26d12867dbf5863c0099f8848c959a04184121c5e3917fe74c",
+      "bytes": 6102
+    },
+    "docs/guides/test-changes.md": {
+      "sha256": "c47f1f1027bd75475d3562b4f9fd5b3681f8e4b55d85bae425f6a0fbfe0dba6e",
+      "bytes": 6424
+    },
+    "docs/guides/coverage-thresholds.md": {
+      "sha256": "ab4ba97922baa5cfc147301f463908caee9142550691d55f6d9609754fa9386d",
+      "bytes": 6300
+    },
+    "docs/guides/local-junit-reports.md": {
+      "sha256": "5f696610aa317bd65994a468cfdad3ebe2261b0e956980e10178ec6ecf69c209",
+      "bytes": 7568
+    },
+    "docs/guides/github-junit-association.md": {
+      "sha256": "39dfdf29cbcacdfae86b447e266566d8935827161c6d040563045c9616740afa",
+      "bytes": 7333
+    },
+    "docs/guides/pull-request-checks.md": {
+      "sha256": "b29aa17006c67394eee314dd72567c76a7b77db3ee953a639f565aa0f33f5192",
+      "bytes": 11558
+    }
+  }
+}

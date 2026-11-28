@@ -1,0 +1,705 @@
+{
+  "schema_version": "1.0",
+  "dataset_sha256": "1040b268b948b9226e73140399ebd0d993868c2499ae0fdf28b4bb80ce5c34c2",
+  "implementation_sha256": "f84a7e42b9d55cda7244ebd9d0af94f14e1e9209dfe8b53e59b97cbdbac1613c",
+  "source_revision": "2d29510c3c4fd3ebc75b438e3ddd7ac831754902",
+  "environment": {
+    "os": "Windows",
+    "python": "3.11.9",
+    "git": "git version 2.55.0.windows.3"
+  },
+  "scope": "Synthetic local integration over Evagix snapshots; GitHub HTTP transport is simulated.",
+  "limitations": [
+    "No live GitHub authentication, hosted runner, browser rendering, or execution provenance is validated.",
+    "Synthetic cases are not representative field precision, recall, user value, or comparative CI effectiveness.",
+    "Fixture construction is excluded from timing; subprocess startup, CLI processing and captured output are included.",
+    "Repeated fresh processes share OS filesystem caches; no cold-cache or cross-platform performance claim is made.",
+    "Noise measures unexpected finding instances and report size, not human-perceived review burden.",
+    "Process audit hooks are instrumentation, not an operating-system sandbox."
+  ],
+  "metrics": {
+    "scope": "Frozen synthetic cases only; not an estimate of production prevalence or accuracy. Wilson intervals summarize case or finding proportions, not independent real-world samples.",
+    "case_count": 30,
+    "agreement": {
+      "numerator": 29,
+      "denominator": 30,
+      "value": 0.9666666666666667,
+      "wilson95": [
+        0.8332960900859082,
+        0.9940914096183874
+      ]
+    },
+    "incorrect_complete_exits": 0,
+    "fatal_partial_stdout_cases": 0,
+    "false_positive_instances": 0,
+    "per_label": {
+      "check.failed": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "eligible_cases": 22,
+        "negative_cases": 20,
+        "evaluated_negative_cases": 20,
+        "unavailable_negative_cases": 0,
+        "false_positive_cases": 0,
+        "true_negative_cases": 20,
+        "precision": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0,
+          "wilson95": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "recall": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0,
+          "wilson95": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "f1": 1.0,
+        "false_positive_rate": {
+          "numerator": 0,
+          "denominator": 20,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.16112515805281938
+          ]
+        }
+      },
+      "check.other": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "eligible_cases": 22,
+        "negative_cases": 21,
+        "evaluated_negative_cases": 21,
+        "unavailable_negative_cases": 0,
+        "false_positive_cases": 0,
+        "true_negative_cases": 21,
+        "precision": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "wilson95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        "recall": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "wilson95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        "f1": 1.0,
+        "false_positive_rate": {
+          "numerator": 0,
+          "denominator": 21,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.154639018924847
+          ]
+        }
+      },
+      "check.pending": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "eligible_cases": 22,
+        "negative_cases": 21,
+        "evaluated_negative_cases": 21,
+        "unavailable_negative_cases": 0,
+        "false_positive_cases": 0,
+        "true_negative_cases": 21,
+        "precision": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "wilson95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        "recall": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "wilson95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        "f1": 1.0,
+        "false_positive_rate": {
+          "numerator": 0,
+          "denominator": 21,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.154639018924847
+          ]
+        }
+      },
+      "check.unknown": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "eligible_cases": 22,
+        "negative_cases": 21,
+        "evaluated_negative_cases": 21,
+        "unavailable_negative_cases": 0,
+        "false_positive_cases": 0,
+        "true_negative_cases": 21,
+        "precision": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "wilson95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        "recall": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "wilson95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        "f1": 1.0,
+        "false_positive_rate": {
+          "numerator": 0,
+          "denominator": 21,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.154639018924847
+          ]
+        }
+      },
+      "coverage.threshold_lowered": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "eligible_cases": 26,
+        "negative_cases": 25,
+        "evaluated_negative_cases": 25,
+        "unavailable_negative_cases": 0,
+        "false_positive_cases": 0,
+        "true_negative_cases": 25,
+        "precision": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "wilson95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        "recall": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "wilson95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        "f1": 1.0,
+        "false_positive_rate": {
+          "numerator": 0,
+          "denominator": 25,
+          "value": 0.0,
+          "wilson95": [
+            1.3877787807814457e-17,
+            0.13319225093904846
+          ]
+        }
+      },
+      "expectation.missing": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "eligible_cases": 3,
+        "negative_cases": 1,
+        "evaluated_negative_cases": 1,
+        "unavailable_negative_cases": 0,
+        "false_positive_cases": 0,
+        "true_negative_cases": 1,
+        "precision": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0,
+          "wilson95": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "recall": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0,
+          "wilson95": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "f1": 1.0,
+        "false_positive_rate": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        }
+      },
+      "expectation.unverified": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "eligible_cases": 5,
+        "negative_cases": 2,
+        "evaluated_negative_cases": 2,
+        "unavailable_negative_cases": 0,
+        "false_positive_cases": 0,
+        "true_negative_cases": 2,
+        "precision": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "recall": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "f1": 1.0,
+        "false_positive_rate": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.6576197724933469
+          ]
+        }
+      },
+      "reference.deleted_target": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "eligible_cases": 26,
+        "negative_cases": 23,
+        "evaluated_negative_cases": 23,
+        "unavailable_negative_cases": 0,
+        "false_positive_cases": 0,
+        "true_negative_cases": 23,
+        "precision": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "recall": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "f1": 1.0,
+        "false_positive_rate": {
+          "numerator": 0,
+          "denominator": 23,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.14311661845042686
+          ]
+        }
+      },
+      "script.deleted_target": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "eligible_cases": 26,
+        "negative_cases": 24,
+        "evaluated_negative_cases": 24,
+        "unavailable_negative_cases": 0,
+        "false_positive_cases": 0,
+        "true_negative_cases": 24,
+        "precision": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0,
+          "wilson95": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "recall": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0,
+          "wilson95": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "f1": 1.0,
+        "false_positive_rate": {
+          "numerator": 0,
+          "denominator": 24,
+          "value": 0.0,
+          "wilson95": [
+            1.3877787807814457e-17,
+            0.13797620467498017
+          ]
+        }
+      },
+      "test.deleted_file": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "eligible_cases": 26,
+        "negative_cases": 25,
+        "evaluated_negative_cases": 25,
+        "unavailable_negative_cases": 0,
+        "false_positive_cases": 0,
+        "true_negative_cases": 25,
+        "precision": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "wilson95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        "recall": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "wilson95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        "f1": 1.0,
+        "false_positive_rate": {
+          "numerator": 0,
+          "denominator": 25,
+          "value": 0.0,
+          "wilson95": [
+            1.3877787807814457e-17,
+            0.13319225093904846
+          ]
+        }
+      },
+      "test.unconditional_skip_added": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "eligible_cases": 26,
+        "negative_cases": 25,
+        "evaluated_negative_cases": 25,
+        "unavailable_negative_cases": 0,
+        "false_positive_cases": 0,
+        "true_negative_cases": 25,
+        "precision": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "wilson95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        "recall": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "wilson95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        "f1": 1.0,
+        "false_positive_rate": {
+          "numerator": 0,
+          "denominator": 25,
+          "value": 0.0,
+          "wilson95": [
+            1.3877787807814457e-17,
+            0.13319225093904846
+          ]
+        }
+      }
+    },
+    "disagreements": [
+      {
+        "id": "E19-local-failure-privacy-and-disagreement",
+        "disagreements": [
+          {
+            "field": "visibility.forbidden_literals",
+            "expected": "ghp_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "actual": true
+          }
+        ]
+      }
+    ]
+  },
+  "performance_seconds": {
+    "all_invocations": {
+      "samples": 90,
+      "median": 0.8058123500013608,
+      "p95_nearest_rank": 0.9312715000014578,
+      "max": 1.0471971000006306
+    },
+    "first_observations": {
+      "samples": 30,
+      "median": 0.8085672500019427,
+      "p95_nearest_rank": 0.9371427999976731,
+      "max": 0.9375352999995812
+    },
+    "repeats_after_first": {
+      "samples": 60,
+      "median": 0.7999966999996104,
+      "p95_nearest_rank": 0.9099222000004374,
+      "max": 1.0471971000006306
+    },
+    "complete_expected_reports": {
+      "samples": 51,
+      "median": 0.8289977999993425,
+      "p95_nearest_rank": 0.9371427999976731,
+      "max": 1.0471971000006306
+    }
+  },
+  "report_size": {
+    "bytes": {
+      "samples": 30,
+      "median": 4204.5,
+      "p95_nearest_rank": 5654,
+      "max": 5753
+    },
+    "lines": {
+      "samples": 30,
+      "median": 107.5,
+      "p95_nearest_rank": 129,
+      "max": 130
+    }
+  },
+  "measurement_date": "2026-11-29",
+  "manifest_sha256": "2d189d2114e87d59cefb62ba63eb10b0d7f0b850c2e0b8da0ad5bacf4d2d2e7d",
+  "raw_report_sha256": "38de3c8811e09cc416ab3613ac6fba6ba4f1f1c065a23c664d99488b1baa7ebe",
+  "observations": {
+    "unique_cases": 30,
+    "product_invocations": 90,
+    "exit_codes": {
+      "0": 17,
+      "1": 10,
+      "2": 3
+    },
+    "deterministic_cases": 30,
+    "unchanged_repositories": 30,
+    "blocked_operations": {
+      "network": 0,
+      "execution": 0,
+      "writes": 0
+    },
+    "unexpected_fixture_requests": 0
+  },
+  "prior_attempts": [
+    {
+      "valid_measurement": false,
+      "reason": "Fixture setup stopped before product execution because isolated Git configuration exposed source-checkout ownership restrictions. Fixed using a command-scoped safe.directory for the explicit local path; no global configuration change."
+    },
+    {
+      "valid_measurement": false,
+      "implementation_sha256": "b861e29c27fb29a9ca4f45e2ac26ef928044a3edaa34e41134d207b83dc6a3fa",
+      "raw_report_sha256": "6668b29c3b355ae1f2fbc129d2f33aa0060f595b179f7476a4bb05e20c8d225e",
+      "reason": "Windows Popen audit events expose executable=None. The harness incorrectly blocked Git in every product invocation. Corrected the harness and added regression coverage; no product or oracle changes."
+    }
+  ],
+  "case_results": [
+    {
+      "id": "E01-clean-inventory",
+      "matched": true,
+      "disagreement_fields": []
+    },
+    {
+      "id": "E02-clean-local-report",
+      "matched": true,
+      "disagreement_fields": []
+    },
+    {
+      "id": "E03-repaired-deletion-instructions",
+      "matched": true,
+      "disagreement_fields": []
+    },
+    {
+      "id": "E04-old-breakage-and-excluded-syntax",
+      "matched": true,
+      "disagreement_fields": []
+    },
+    {
+      "id": "E05-worktree-only-drift",
+      "matched": true,
+      "disagreement_fields": []
+    },
+    {
+      "id": "E06-concurrent-advisory-findings",
+      "matched": true,
+      "disagreement_fields": []
+    },
+    {
+      "id": "E07-exact-test-file-rename",
+      "matched": true,
+      "disagreement_fields": []
+    },
+    {
+      "id": "E08-excluded-and-new-skip-declarations",
+      "matched": true,
+      "disagreement_fields": []
+    },
+    {
+      "id": "E09-no-new-skip-and-increased-threshold",
+      "matched": true,
+      "disagreement_fields": []
+    },
+    {
+      "id": "E10-dynamic-coverage-with-reference-drift",
+      "matched": true,
+      "disagreement_fields": []
+    },
+    {
+      "id": "E11-malformed-test-with-script-drift",
+      "matched": true,
+      "disagreement_fields": []
+    },
+    {
+      "id": "E12-binary-root-document",
+      "matched": true,
+      "disagreement_fields": []
+    },
+    {
+      "id": "E13-required-identity-not-observed",
+      "matched": true,
+      "disagreement_fields": []
+    },
+    {
+      "id": "E14-ambiguous-expected-check",
+      "matched": true,
+      "disagreement_fields": []
+    },
+    {
+      "id": "E15-incomplete-inventory-does-not-prove-missing",
+      "matched": true,
+      "disagreement_fields": []
+    },
+    {
+      "id": "E16-unavailable-test-merge",
+      "matched": true,
+      "disagreement_fields": []
+    },
+    {
+      "id": "E17-base-expectations-survive-head-edit",
+      "matched": true,
+      "disagreement_fields": []
+    },
+    {
+      "id": "E18-malformed-base-expectations",
+      "matched": true,
+      "disagreement_fields": []
+    },
+    {
+      "id": "E19-local-failure-privacy-and-disagreement",
+      "matched": false,
+      "disagreement_fields": [
+        "visibility.forbidden_literals"
+      ]
+    },
+    {
+      "id": "E20-local-skipped-only",
+      "matched": true,
+      "disagreement_fields": []
+    },
+    {
+      "id": "E21-local-empty",
+      "matched": true,
+      "disagreement_fields": []
+    },
+    {
+      "id": "E22-local-counter-mismatch-preserves-failure",
+      "matched": true,
+      "disagreement_fields": []
+    },
+    {
+      "id": "E23-local-selected-file-missing",
+      "matched": true,
+      "disagreement_fields": []
+    },
+    {
+      "id": "E24-local-malformed-xml",
+      "matched": true,
+      "disagreement_fields": []
+    },
+    {
+      "id": "E25-unsupported-xml-with-reference-drift",
+      "matched": true,
+      "disagreement_fields": []
+    },
+    {
+      "id": "E26-matching-archive-with-failed-outcomes",
+      "matched": true,
+      "disagreement_fields": []
+    },
+    {
+      "id": "E27-stale-attempt-with-passing-xml",
+      "matched": true,
+      "disagreement_fields": []
+    },
+    {
+      "id": "E28-archive-provider-revision-mismatch",
+      "matched": true,
+      "disagreement_fields": []
+    },
+    {
+      "id": "E29-archive-digest-mismatch",
+      "matched": true,
+      "disagreement_fields": []
+    },
+    {
+      "id": "E30-unknown-pr-head-repository",
+      "matched": true,
+      "disagreement_fields": []
+    }
+  ]
+}

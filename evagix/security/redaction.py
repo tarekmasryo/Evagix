@@ -253,7 +253,8 @@ _RULES: Final[tuple[RedactionRule, ...]] = (
     ),
     RedactionRule(
         "github-token",
-        re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})\b"),
+        # Test identifiers can separate a credential from its label with an underscore.
+        re.compile(r"(?:\b|(?<=_))(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})\b"),
         REDACTION_MARKER,
     ),
     RedactionRule(
