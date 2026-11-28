@@ -9,6 +9,8 @@ from pathlib import Path
 
 import pytest
 
+from evagix.coverage_drift import build_coverage_drift_report
+from evagix.reports.coverage_drift import render_coverage_drift_markdown
 from evagix.reports.test_changes import render_test_changes_markdown
 from evagix.test_changes import build_test_changes_report
 
@@ -51,7 +53,7 @@ def test_advisory_tool_and_constraints_are_independent_of_the_inspected_pr() -> 
     tool = _step("Check out the reviewed verification tool")
     assert "repository: tarekmasryo/Evagix" in tool
     assert re.search(r"^          ref: [0-9a-f]{40}$", tool, re.MULTILINE)
-    assert "ref: 69701c2ee29fa4e97f630bf430c714110cbe74f0" in tool
+    assert "ref: f0b2170ce0273e7845bb39cca40990059c28df99" in tool
     assert "path: verification-tool" in tool
     install = _step("Install the reviewed verification tool")
     assert "working-directory: ${{ runner.temp }}" in install
@@ -128,6 +130,28 @@ def _bash() -> str:
         if candidate.is_file():
             return str(candidate)
     pytest.skip("Workflow shell integration requires Bash")
+
+
+def _git(repository: Path, *args: str) -> str:
+    return subprocess.run(
+        [
+            "git",
+            "-c",
+            "user.name=Fixture User",
+            "-c",
+            "user.email=fixture@example.invalid",
+            "-c",
+            "commit.gpgsign=false",
+            "-c",
+            "core.autocrlf=false",
+            *args,
+        ],
+        cwd=repository,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=True,
+    ).stdout.strip()
 
 
 @pytest.mark.parametrize(
@@ -435,35 +459,14 @@ def test_publisher_preserves_generated_test_change_evidence_and_collection_statu
     repository = workspace / "inspected"
     repository.mkdir(parents=True)
 
-    def git(*args: str) -> str:
-        return subprocess.run(
-            [
-                "git",
-                "-c",
-                "user.name=Fixture User",
-                "-c",
-                "user.email=fixture@example.invalid",
-                "-c",
-                "commit.gpgsign=false",
-                "-c",
-                "core.autocrlf=false",
-                *args,
-            ],
-            cwd=repository,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            check=True,
-        ).stdout.strip()
-
     source = "import pytest\n\ndef test_existing():\n    assert True\n\nraise RuntimeError('SOURCE_MUST_NOT_EXECUTE')\n"
     test_file = repository / "test_example.py"
     test_file.write_text(source, encoding="utf-8")
     (repository / "README.md").write_text("# Fixture repository\n", encoding="utf-8")
-    git("init", "-q", "-b", "main")
-    git("add", ".")
-    git("commit", "-qm", "base")
-    base = git("rev-parse", "HEAD")
+    _git(repository, "init", "-q", "-b", "main")
+    _git(repository, "add", ".")
+    _git(repository, "commit", "-qm", "base")
+    base = _git(repository, "rev-parse", "HEAD")
     if change == "deleted":
         test_file.unlink()
     elif change == "renamed":
@@ -480,9 +483,9 @@ def test_publisher_preserves_generated_test_change_evidence_and_collection_statu
             "incomplete": "def test_existing(:\n",
         }[change]
         test_file.write_text(updated, encoding="utf-8")
-    git("add", ".")
-    git("commit", "-qm", "change tests")
-    head = git("rev-parse", "HEAD")
+    _git(repository, "add", ".")
+    _git(repository, "commit", "-qm", "change tests")
+    head = _git(repository, "rev-parse", "HEAD")
     evidence = build_test_changes_report(repository, base=base, head=head)
     assert [finding.code for finding in evidence.findings] == ([] if code is None else [code])
     assert bool(evidence.renames) is (change == "renamed")
@@ -513,6 +516,80 @@ def test_publisher_preserves_generated_test_change_evidence_and_collection_statu
     assert "--junit-archive" in arguments
     assert "SOURCE_MUST_NOT_EXECUTE" not in output + result.stderr
     assert "SOURCE_ONLY_SKIP_REASON" not in output + result.stderr
+
+
+@pytest.mark.parametrize("change", ["lower", "higher", "unchanged", "missing", "dynamic", "malformed"])
+def test_publisher_preserves_coverage_threshold_evidence_and_incomplete_reports(tmp_path: Path, change: str) -> None:
+    workspace = tmp_path / "workspace with spaces"
+    repository = workspace / "inspected"
+    workflow = repository / ".github/workflows/ci.yml"
+    workflow.parent.mkdir(parents=True)
+    source_token = "ghp_" + "z" * 36
+    sentinel = tmp_path / "WORKFLOW_MUST_NOT_EXECUTE"
+    source = (
+        "name: CI\non: [pull_request]\njobs:\n  quality:\n    runs-on: ubuntu-latest\n"
+        f"    env:\n      DEMO_TOKEN: {source_token}\n"
+        "    steps:\n      - name: Coverage\n"
+        "        run: python -m pytest --cov=app --cov-fail-under=80\n"
+        f"      - name: Source only\n        run: touch '{sentinel.as_posix()}'\n"
+    )
+    workflow.write_text(source, encoding="utf-8")
+    (repository / "README.md").write_text("# Fixture repository\n", encoding="utf-8")
+    _git(repository, "init", "-q", "-b", "main")
+    _git(repository, "add", ".")
+    _git(repository, "commit", "-qm", "base")
+    base = _git(repository, "rev-parse", "HEAD")
+    if change == "missing":
+        workflow.unlink()
+    elif change == "malformed":
+        workflow.write_text("jobs: [\n", encoding="utf-8")
+    else:
+        value = {"lower": "70", "higher": "90", "unchanged": "80", "dynamic": "$MINIMUM"}[change]
+        updated = source.replace("name: CI", "name: Updated CI").replace(
+            "--cov-fail-under=80", f"--cov-fail-under={value}"
+        )
+        workflow.write_text(updated, encoding="utf-8")
+    _git(repository, "add", ".")
+    _git(repository, "commit", "-qm", "update coverage declaration")
+    head = _git(repository, "rev-parse", "HEAD")
+    evidence = build_coverage_drift_report(repository, base=base, head=head)
+    complete = change in {"lower", "higher", "unchanged"}
+    assert evidence.complete is complete
+    assert evidence.compared_thresholds == int(complete)
+    assert [finding.code for finding in evidence.findings] == (
+        ["ci.coverage-threshold-lowered"] if change == "lower" else []
+    )
+    status = 0 if complete else 1
+    report = "# Existing advisory findings\nAGENTS.md:2: deleted script\n\n" + render_coverage_drift_markdown(evidence)
+    runner = tmp_path / "runner temp"
+    runner.mkdir()
+    result, output, arguments, _ = _run_archive_selection(
+        runner,
+        overrides={
+            "STUB_REPORT": report,
+            "STUB_STATUS": str(status),
+            "BASE_SHA": base,
+            "HEAD_SHA": head,
+            "GITHUB_WORKSPACE": workspace.as_posix(),
+        },
+    )
+    assert result.returncode == status and output.startswith(report)
+    assert "## CI coverage threshold review" in output
+    assert f"**Inspection:** {'complete' if complete else 'incomplete'}" in output
+    assert "effective coverage, execution, required checks and merge readiness are not verified" in output
+    if change == "lower":
+        assert "decreased from 80% to 70%" in output and "Changes may be intentional" in output
+    elif not complete:
+        assert "### Inspection limits" in output
+    assert "JUnit transfer scope: Quality gates only" in output
+    assert "producing attempt and tested revision remain unproven" in output
+    assert arguments[arguments.index("--base") + 1] == base
+    assert arguments[arguments.index("--head") + 1] == head
+    assert arguments[arguments.index("--repo") + 1] == repository.as_posix()
+    assert "--junit-archive" in arguments
+    assert source_token not in output + result.stderr
+    assert "touch " not in output + result.stderr and sentinel.name not in output + result.stderr
+    assert not sentinel.exists()
 
 
 @pytest.mark.parametrize(
