@@ -2,9 +2,9 @@
 
 `changed --coverage` is an offline, advisory preview for reductions in literal
 `pytest-cov` thresholds declared in GitHub Actions workflows. It compares the
-unique merge base of the selected refs with the committed head. This addition
-is under development after the prepared `0.2.0a1` preview; it is not in the
-published `0.1.2` package.
+unique merge base of the selected refs with the committed head. It is included
+in the unpublished [0.2.0 release candidate](preview-release.md) and is not in
+the published `0.1.2` package.
 
 ```bash
 evagix changed . --coverage --base main --head HEAD

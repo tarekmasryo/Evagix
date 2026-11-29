@@ -2,9 +2,10 @@
 
 Evagix has several commands because it supports repository inspection, generated-context governance, README evidence checks, and PR risk review. Most users only need a small path first.
 
-The new evidence and deletion reports below are included in the unpublished
-`0.2.0a1` preview. See [installation and upgrade notes](guides/preview-release.md)
-before trying them with a stable installation.
+The evidence and change-review reports below are included in the unpublished
+`0.2.0` release candidate and retain their preview contracts. See
+[installation and upgrade notes](guides/preview-release.md) before trying them
+with an older installation.
 
 ## First-time local use
 
@@ -49,7 +50,6 @@ run completion remain `unknown`, and merge policy is not evaluated.
 Exit `0` means consistent report collection, even when tests failed or all rows
 were skipped. Exit `1` means incomplete data; `2` means unreadable, malformed or
 unsafe input. See [supported formats, trust limits and examples](guides/local-junit-reports.md).
-This addition is under development after the prepared `0.2.0a1` preview.
 
 ## GitHub JUnit artifact association (preview)
 
@@ -61,8 +61,7 @@ unknown; run conclusions and XML outcomes are shown separately.
 
 Exit `0` means complete matching collection with a current selected attempt,
 not test success or merge approval. Exit `1` means incomplete, mismatched or stale
-evidence; `2` means invalid input or an operational error. This optional addition
-is under development after the prepared `0.2.0a1` preview. See the
+evidence; `2` means invalid input or an operational error. See the
 [artifact association guide](guides/github-junit-association.md) for input limits,
 credentials, JSON output and the distinction between run and attempt association.
 
@@ -94,11 +93,11 @@ See the [expectations format and trust boundaries](guides/pull-request-checks.md
 `--format markdown` renders either mode for job summaries, with redacted literal
 values and explicit revision/collection scope. Oversized Markdown returns `2`
 without partial stdout. The [optional CI summary recipe](guides/pr-review-summary.md)
-combines checks, deleted-file references, deleted-script instructions, and
-supported test changes for the same immutable base/head pair. Repository findings
-remain advisory; an incomplete inspection makes the combined report incomplete.
-The test-change section is a development-preview addition included by this
-repository's reviewed CI tool pin.
+combines checks, deleted-file references, deleted-script instructions,
+supported test changes, and literal CI coverage declarations for the same immutable
+base/head pair. Repository findings remain advisory; an incomplete inspection makes
+the combined report incomplete.
+The CI recipe uses an independently reviewed tool pin.
 The `evagix.pr_summary` module needs no expectations file: it reports observed
 checks with required-check coverage explicitly unknown. Its optional
 `--expectations` path is read only from the requested base commit; an invalid
@@ -175,8 +174,7 @@ committed snapshots without importing or executing tests. JSON uses the separate
 `test-changes.schema.json` contract. Exit codes are `0` for complete inspection,
 `1` for incomplete inspection and `2` for input/operational errors, independently
 of finding counts. `--tests`, `--scripts` and `--references` are mutually exclusive.
-This addition is under development after the prepared `0.2.0a1` preview. See
-[supported syntax, renames and limits](guides/test-changes.md).
+See [supported syntax, renames and limits](guides/test-changes.md).
 
 ## CI coverage declarations (preview)
 
@@ -215,10 +213,13 @@ Generate a downstream GitHub Actions workflow with the same governance gates:
 evagix init-ci . --fail-under 85
 ```
 
-Pin a specific GitHub fork or tag when the package is not installed from PyPI:
+The generated installation pin follows the installed Evagix version. Before
+publication, use an available source explicitly; see the
+[candidate CI notes](guides/preview-release.md#ci-and-installation-pins).
+After the `v0.2.0` tag is available, it can be selected explicitly:
 
 ```bash
-evagix init-ci . --install-mode github --repo tarekmasryo/Evagix --ref v0.1.2
+evagix init-ci . --install-mode github --repo tarekmasryo/Evagix --ref v0.2.0
 ```
 
 Use editable installation only for local Evagix development:
@@ -229,12 +230,13 @@ evagix init-ci . --fail-under 85 --install-mode editable
 
 The generated workflow checks drift without running `evagix sync .` first. On self-hosted GitHub Actions runners, keep the runner current enough for the Node.js runtime used by the pinned action versions.
 
-Evagix also provides pre-commit hooks for downstream repositories:
+Evagix also provides pre-commit hooks for downstream repositories. This pin
+requires the published `v0.2.0` tag:
 
 ```yaml
 repos:
   - repo: https://github.com/tarekmasryo/Evagix
-    rev: v0.1.2
+    rev: v0.2.0
     hooks:
       - id: evagix-check
       - id: evagix-doctor
@@ -346,4 +348,4 @@ These commands are useful for staged adoption and early feedback. See the stable
 
 ## Machine-readable contract stability
 
-Stable JSON outputs are listed in the stable schema table in [Schemas](schemas.md); each has a packaged JSON Schema and an executable contract test. Preview contracts are listed separately and may evolve before a stable release. Their packaged schemas describe the current output, not a promise of stability. Pin the preview version when consuming those reports.
+Stable JSON outputs are listed in the stable schema table in [Schemas](schemas.md); each has a packaged JSON Schema and an executable contract test. Preview contracts are listed separately and may evolve until those APIs are declared stable. Their packaged schemas describe the current output, not a promise of stability. Pin the tool version when consuming those reports.

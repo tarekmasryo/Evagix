@@ -22,10 +22,10 @@ Evagix emits stable, machine-readable JSON for CI, dashboards, and automation. T
 
 ## Preview evidence contracts
 
-These contracts are included in the `0.2.0a1` preview. They remain preview APIs
-despite having packaged schemas and contract tests. Pin the tool version when
-consuming them; the stable contracts above are unchanged. See the
-[preview guide](guides/preview-release.md) for installation and upgrade notes.
+These contracts are included in the unpublished `0.2.0` release candidate. They
+remain preview APIs despite having packaged schemas and contract tests. Pin the
+tool version when consuming them; the stable contracts above are unchanged. See the
+[release preparation guide](guides/preview-release.md) for installation and upgrade notes.
 
 `evagix/schemas/check-verification.schema.json` describes the redacted result of
 `evagix.verification.evaluate_check`. Its `$defs/request` and `$defs/batch` describe
@@ -68,8 +68,7 @@ existing changed-file or Markdown-link report. See the
 `evagix junit-report PATH --format json` display report. It separates collection
 status from reported test outcomes and leaves source verification, revision
 binding and run completion unverified or unknown. Cases and outcome-marker
-counters are distinct; logs and failure text are omitted. This addition is under
-development after the prepared `0.2.0a1` preview. See the
+counters are distinct; logs and failure text are omitted. See the
 [local JUnit guide](guides/local-junit-reports.md).
 
 `evagix/schemas/github-junit.schema.json` describes the preview
@@ -78,16 +77,14 @@ run, attempt, artifact and revision selection. Archive integrity, run identity,
 provider revision and selected-attempt currentness are separate fields;
 artifact-producing attempt and tested-code binding remain unknown. Its optional
 `junit` object references the existing local-report schema, without changing that
-contract. Register both packaged schemas by `$id` for offline validation. This
-addition is under development after the prepared `0.2.0a1` preview. See the
+contract. Register both packaged schemas by `$id` for offline validation. See the
 [GitHub JUnit association guide](guides/github-junit-association.md).
 
 `evagix/schemas/test-changes.schema.json` describes the preview
 `evagix changed --tests --format json` report. It separates advisory removed
 test-file paths, Git rename candidates and added literal skip declarations,
 with immutable revisions, source locations and inspection limits. It does not
-evaluate collection, execution or merge policy. This addition is under
-development after the prepared `0.2.0a1` preview and leaves existing changed-file
+evaluate collection, execution or merge policy, and leaves existing changed-file
 contracts unchanged. See the [test-change guide](guides/test-changes.md).
 
 `evagix/schemas/coverage-drift.schema.json` describes the preview

@@ -24,23 +24,23 @@ evagix init-ci . --fail-under 85
 
 The command writes `.github/workflows/evagix.yml` and refuses to overwrite an existing workflow unless `--force` is supplied.
 
-When using the unpublished `0.2.0a1` preview, select an available installation
+When using the unpublished `0.2.0` release candidate, select an available installation
 source explicitly. Default Git refs and PyPI versions follow the installed tool
 version, so they are not downloadable until that version is published. See the
-[preview CI notes](preview-release.md#ci-and-installation-pins).
+[release preparation notes](preview-release.md#ci-and-installation-pins).
 
 ### Install modes
 
-For a released PyPI package, use the generated PyPI mode or select it explicitly:
+After `0.2.0` is published to PyPI, select it explicitly:
 
 ```bash
-evagix init-ci . --install-mode pypi --package-version 0.1.2 --fail-under 85
+evagix init-ci . --install-mode pypi --package-version 0.2.0 --fail-under 85
 ```
 
-To pin a specific GitHub repository and ref:
+After the `v0.2.0` tag is available, pin that GitHub ref:
 
 ```bash
-evagix init-ci . --install-mode github --repo tarekmasryo/Evagix --ref v0.1.2 --fail-under 85
+evagix init-ci . --install-mode github --repo tarekmasryo/Evagix --ref v0.2.0 --fail-under 85
 ```
 
 Editable installation is intended for local Evagix development rather than downstream repositories:
@@ -55,12 +55,13 @@ readiness workflow or change `init-ci`.
 
 ## Pre-commit
 
-Evagix exposes downstream pre-commit hooks:
+Evagix exposes downstream pre-commit hooks. Use this pin after the `v0.2.0`
+tag is available:
 
 ```yaml
 repos:
   - repo: https://github.com/tarekmasryo/Evagix
-    rev: v0.1.2
+    rev: v0.2.0
     hooks:
       - id: evagix-check
       - id: evagix-doctor

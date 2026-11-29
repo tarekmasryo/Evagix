@@ -65,7 +65,7 @@ nav:
   - Getting Started:
       - Overview: index.md
       - Quick Start: getting-started/index.md
-      - Preview Release: guides/preview-release.md
+      - Release and Upgrade: guides/preview-release.md
   - Guides:
       - Configuration: configuration.md
       - CI Integration: guides/ci.md
@@ -90,6 +90,8 @@ nav:
   - Internals:
       - Architecture: architecture.md
       - PR Summary Evaluation: guides/pr-summary-evaluation.md
+      - Releasing: guides/releasing.md
+      - Development Roadmap: roadmap.md
 
 extra:
   social:

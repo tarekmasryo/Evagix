@@ -3,8 +3,9 @@
 `evagix junit-github` compares an original local artifact ZIP with live GitHub.com
 metadata. It links the archive's bytes to a selected artifact and run, compares
 the provider's `head_sha` with an explicit expected revision, and checks whether
-the selected run attempt is current. This feature is under development after the
-prepared `0.2.0a1` preview and is not in the published `0.1.2` release.
+the selected run attempt is current. This preview feature is included in the
+unpublished [0.2.0 release candidate](preview-release.md) and is not in the
+published `0.1.2` release.
 
 The command does **not** establish which attempt produced the artifact, which code
 the tests actually executed, or whether a task is complete. Those limitations

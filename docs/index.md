@@ -28,6 +28,10 @@ Evagix checks documented capabilities, commands, agent-facing instructions, and 
 
 ## Start here
 
+This checkout prepares `0.2.0`, pending publication. The command below installs
+the published release. Use the [release and upgrade guide](guides/preview-release.md)
+to evaluate the candidate locally; new evidence and change reports remain Preview.
+
 ```bash
 python -m pip install evagix
 evagix doctor .
@@ -63,6 +67,8 @@ Normal Evagix scans validate **repository-local evidence without executing proje
 | Commands | Whether install, test, lint, typecheck, build, and run guidance has matching evidence. |
 | Agent context | Whether agent-facing instructions and managed context are consistent, current, and safe to rely on. |
 | Generated context | Whether Evagix-managed context is present, fresh, owned, and untampered. |
+| Change reports (Preview) | Removed references and scripts, test-file removals, added unconditional skips, and lower literal coverage declarations in supported committed inputs. |
+| Execution evidence (Preview) | Reported GitHub checks and local pytest JUnit outcomes, with explicit source, revision, and completeness limits. |
 | Automation contracts | Whether CI policy, exit behavior, and schema-backed outputs are explicit and stable. |
 
 ## Find what you need
@@ -75,3 +81,5 @@ Normal Evagix scans validate **repository-local evidence without executing proje
 - **Building an integration?** Use the [Schemas](schemas.md) reference.
 - **Want the mental model?** Read [How Evagix Works](concepts.md).
 - **Maintaining the codebase?** See [Architecture](architecture.md).
+- **Preparing a release?** Follow [Releasing](guides/releasing.md).
+- **Looking ahead?** See the [Development Roadmap](roadmap.md).

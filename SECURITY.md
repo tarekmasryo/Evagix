@@ -12,6 +12,11 @@ Evagix is a local, static repository scanner and context-governance CLI. It is d
 - It skips symlinked paths and rejects output paths that resolve outside the repository root.
 - It centrally redacts common direct tokens, compound credential assignments, and credential-bearing mapping fields before findings, reports, generated context, terminal streams, or machine-readable output are emitted.
 
+The Preview GitHub evidence commands contact GitHub.com only when explicitly
+invoked. They inspect provider metadata; local JUnit input is not an authenticated
+execution record, and artifact/run association does not prove which code was
+tested or which attempt produced an artifact. Default repository scans stay offline.
+
 
 ## Agent-command safety boundary
 
@@ -33,11 +38,16 @@ Redaction is defense in depth, not a substitute for secret management or a compl
 
 ## Supported versions
 
-Security fixes are accepted for the latest stable release line.
+Security fixes are accepted for the latest published stable release line. The
+`0.2.0` candidate is under preparation; preparing it does not end support for the
+published `0.1.x` line. Once `0.2.0` is published, `0.2.x` becomes the supported
+stable line under this policy. Report candidate vulnerabilities through the same
+private channel below.
 
 | Version | Supported |
 | --- | --- |
-| 0.1.x | Yes |
+| 0.2.0 candidate | Under review; not yet published |
+| 0.1.x | Yes, until 0.2.0 is published |
 | < 0.1 | No |
 
 ## Reporting a vulnerability

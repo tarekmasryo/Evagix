@@ -1,7 +1,8 @@
 # Find links broken by committed file deletions
 
-The [0.2.0a1 preview](preview-release.md) includes `changed --references`, which checks explicit local
-Markdown links in the repository-root `README.md` and `AGENTS.md`.
+`changed --references` is a preview feature in the unpublished
+[0.2.0 release candidate](preview-release.md). It checks explicit local Markdown
+links in the repository-root `README.md` and `AGENTS.md`.
 
 ```bash
 evagix changed . --references --base main --head HEAD
