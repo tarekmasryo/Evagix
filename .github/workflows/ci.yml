@@ -233,7 +233,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: tarekmasryo/Evagix
-          ref: f0b2170ce0273e7845bb39cca40990059c28df99
+          ref: d42c4494bbe0c306998134c8adb29fc414cf0297
           path: verification-tool
           persist-credentials: false
           submodules: false
