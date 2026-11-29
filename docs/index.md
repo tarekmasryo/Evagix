@@ -28,9 +28,9 @@ Evagix checks documented capabilities, commands, agent-facing instructions, and 
 
 ## Start here
 
-This checkout prepares `0.2.0`, pending publication. The command below installs
-the published release. Use the [release and upgrade guide](guides/preview-release.md)
-to evaluate the candidate locally; new evidence and change reports remain Preview.
+Evagix `0.2.0` is published. The command below installs the latest PyPI release.
+Use the [release and upgrade guide](guides/preview-release.md) for a pinned
+installation and compatibility notes; new evidence and change reports remain Preview.
 
 ```bash
 python -m pip install evagix

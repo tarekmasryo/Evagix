@@ -11,9 +11,9 @@ base and head commits match the explicit commits supplied by the caller. All
 repository inspections use that same pair. Existing standalone commands, JSON
 schemas, and exit-code meanings are unchanged.
 
-This module is included in the unpublished [0.2.0 release candidate](preview-release.md),
-and is not included in the published `0.1.2` release. For local evaluation, use
-the candidate wheel. The CI recipe below uses a separately reviewed commit
+This module is included in the published [0.2.0 release](preview-release.md),
+and is not included in `0.1.2`. For local use, install `evagix==0.2.0`.
+The CI recipe below uses a separately reviewed commit
 containing the feature. Do not install the inspected PR's code as the
 verification tool.
 

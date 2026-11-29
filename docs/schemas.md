@@ -22,10 +22,10 @@ Evagix emits stable, machine-readable JSON for CI, dashboards, and automation. T
 
 ## Preview evidence contracts
 
-These contracts are included in the unpublished `0.2.0` release candidate. They
+These contracts are included in the published `0.2.0` release. They
 remain preview APIs despite having packaged schemas and contract tests. Pin the
 tool version when consuming them; the stable contracts above are unchanged. See the
-[release preparation guide](guides/preview-release.md) for installation and upgrade notes.
+[release and upgrade guide](guides/preview-release.md) for installation and upgrade notes.
 
 `evagix/schemas/check-verification.schema.json` describes the redacted result of
 `evagix.verification.evaluate_check`. Its `$defs/request` and `$defs/batch` describe

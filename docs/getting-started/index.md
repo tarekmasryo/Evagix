@@ -11,10 +11,9 @@ python -m pip install evagix
 evagix --version
 ```
 
-These commands install the published release, not the unpublished `0.2.0`
-release candidate. For local candidate installation, additional reports and
-compatibility notes, see the
-[release preparation guide](../guides/preview-release.md).
+These commands install the latest published release. Evagix `0.2.0` is available
+on PyPI. For a pinned installation, additional Preview reports and compatibility
+notes, see the [release and upgrade guide](../guides/preview-release.md).
 
 ## Run the first check
 

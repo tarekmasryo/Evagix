@@ -2,8 +2,8 @@
 
 Evagix has several commands because it supports repository inspection, generated-context governance, README evidence checks, and PR risk review. Most users only need a small path first.
 
-The evidence and change-review reports below are included in the unpublished
-`0.2.0` release candidate and retain their preview contracts. See
+The evidence and change-review reports below are included in the published
+`0.2.0` release and retain their preview contracts. See
 [installation and upgrade notes](guides/preview-release.md) before trying them
 with an older installation.
 
@@ -213,10 +213,9 @@ Generate a downstream GitHub Actions workflow with the same governance gates:
 evagix init-ci . --fail-under 85
 ```
 
-The generated installation pin follows the installed Evagix version. Before
-publication, use an available source explicitly; see the
-[candidate CI notes](guides/preview-release.md#ci-and-installation-pins).
-After the `v0.2.0` tag is available, it can be selected explicitly:
+The generated installation pin follows the installed Evagix version; see the
+[CI installation notes](guides/preview-release.md#ci-and-installation-pins).
+The published `v0.2.0` tag can be selected explicitly:
 
 ```bash
 evagix init-ci . --install-mode github --repo tarekmasryo/Evagix --ref v0.2.0

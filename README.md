@@ -67,8 +67,8 @@
 
 ## Quick start
 
-This checkout prepares **`0.2.0`; publication is pending**. The installation
-commands below use the published PyPI release. To try this candidate, follow the
+**`0.2.0` is published on [PyPI](https://pypi.org/project/evagix/0.2.0/).**
+For pinned installation and compatibility changes, follow the
 [0.2.0 installation and upgrade guide](https://github.com/tarekmasryo/Evagix/blob/main/docs/guides/preview-release.md).
 The new evidence reports and change checks retain their feature-level Preview
 contracts; a package version does not establish test provenance or merge readiness.
@@ -322,7 +322,7 @@ See the [optional summary input](https://github.com/tarekmasryo/Evagix/blob/main
 Alternatively, an explicit original artifact ZIP can be compared with GitHub run
 metadata inside the summary, using the requested PR head and repository identities.
 See the [optional artifact association](https://github.com/tarekmasryo/Evagix/blob/main/docs/guides/pr-review-summary.md#optional-github-junit-association).
-These reports are included in the `0.2.0` candidate with Preview contracts.
+These reports are available in `0.2.0` with Preview contracts.
 
 ### Test and coverage changes (Preview)
 
@@ -389,12 +389,13 @@ For gradual adoption:
 ### Pre-commit
 
 Evagix provides hooks for downstream repositories. This example uses the published
-`v0.1.2` tag. Switch to `v0.2.0` only after publication and review the upgrade notes:
+`v0.2.0` tag. Review the [upgrade notes](https://github.com/tarekmasryo/Evagix/blob/main/docs/guides/preview-release.md#upgrade-from-012)
+before updating an existing pin:
 
 ```yaml
 repos:
   - repo: https://github.com/tarekmasryo/Evagix
-    rev: v0.1.2
+    rev: v0.2.0
     hooks:
       - id: evagix-check
       - id: evagix-doctor

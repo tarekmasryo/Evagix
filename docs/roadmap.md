@@ -7,13 +7,13 @@ steps. This roadmap describes direction, not a commitment to ship every capabili
 
 ## 0.2.0 scope
 
-The candidate brings together existing readiness and context checks, advisory
+The published release brings together existing readiness and context checks, advisory
 change reports, GitHub check collection, local pytest JUnit inspection, optional
 artifact/run association, and a combined PR summary. These new report contracts
 remain Preview. See the [release and upgrade guide](guides/preview-release.md)
 for supported inputs, compatibility changes, and current publication status.
 
-Release preparation prioritizes installation, upgrade behavior, documentation,
+The release prioritizes installation, upgrade behavior, documentation,
 output contracts, redaction, and reproducible checks. It does not add general task
 verification, unrestricted agent execution, or a new architecture engine.
 

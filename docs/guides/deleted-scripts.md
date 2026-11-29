@@ -1,7 +1,7 @@
 # Find script instructions left behind by deletions
 
-`changed --scripts` is a preview feature in the unpublished
-[0.2.0 release candidate](preview-release.md). It reviews supported script commands
+`changed --scripts` is a preview feature in the published
+[0.2.0 release](preview-release.md). It reviews supported script commands
 in root `README.md` and `AGENTS.md` against committed Git snapshots.
 It reports a literal target only when it was a regular tracked file at the merge
 base and its path is absent at the head. A rename can therefore leave a finding
