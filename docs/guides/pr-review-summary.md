@@ -205,12 +205,17 @@ events and does not start after workflow cancellation. Push and release gates
 are unchanged.
 
 The job installs the tool from reviewed commit
-`f0b2170ce0273e7845bb39cca40990059c28df99`, using that commit's build constraints
+`d42c4494bbe0c306998134c8adb29fc414cf0297`, using that commit's build constraints
 in an isolated environment. Updating this pin is a separate reviewed change;
 the tool and its constraints are not loaded from the inspected checkout. The PR's head
 checkout is read only as Git data by the installed tool, outside the checkout's
 import path. The workflow itself is still PR-controlled, so this is not a trusted
 policy-enforcement boundary.
+
+This revision includes underscore-prefixed token redaction and context-poisoning
+fixes. The automatic summary retains its existing sections and does not invoke
+`doctor` or agent-context scans; those commands use the context fixes when run
+separately.
 
 The pinned version reports checks, deleted-file references, deleted-script
 instructions, supported test changes, lower literal coverage declarations and a

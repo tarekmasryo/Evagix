@@ -18,6 +18,13 @@ specification are in `tests/fixtures/pr-summary-evaluation/` in the source check
 Run from a development checkout with Git, Python 3.11 or newer, and the source
 commit recorded in the corpus available in local history:
 
+The v1 manifest also verifies the exact documentation bytes used to define its
+expectations. Use an isolated checkout of
+`d42c4494bbe0c306998134c8adb29fc414cf0297` to reproduce this frozen evaluation
+with the redaction and context fixes. Later documentation updates, including CI
+pin changes, intentionally fail that setup check; they are not product failures.
+Keep existing work intact and do not edit the frozen manifest to accept them.
+
 ```bash
 python -m scripts.evaluate_pr_summary --output build/pr-summary-evaluation-run --repeats 3
 ```

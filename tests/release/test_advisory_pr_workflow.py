@@ -53,7 +53,7 @@ def test_advisory_tool_and_constraints_are_independent_of_the_inspected_pr() -> 
     tool = _step("Check out the reviewed verification tool")
     assert "repository: tarekmasryo/Evagix" in tool
     assert re.search(r"^          ref: [0-9a-f]{40}$", tool, re.MULTILINE)
-    assert "ref: f0b2170ce0273e7845bb39cca40990059c28df99" in tool
+    assert "ref: d42c4494bbe0c306998134c8adb29fc414cf0297" in tool
     assert "path: verification-tool" in tool
     install = _step("Install the reviewed verification tool")
     assert "working-directory: ${{ runner.temp }}" in install
