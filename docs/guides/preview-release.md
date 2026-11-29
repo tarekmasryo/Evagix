@@ -1,17 +1,35 @@
 # Release and upgrade guide: 0.2.0
 
-`0.2.0` is being prepared locally. It has not been tagged or published to PyPI;
-the published stable release remains `0.1.2`. The instructions below use local
-artifacts and do not publish a release.
+Evagix `0.2.0` is published on [PyPI](https://pypi.org/project/evagix/0.2.0/)
+and [GitHub](https://github.com/tarekmasryo/Evagix/releases/tag/v0.2.0).
+This guide covers installation, upgrade from `0.1.2`, and optional local
+artifact verification.
 
 The package version does not promote Preview or experimental interfaces to
 stable contracts. Pin the exact package version when consuming those interfaces
 and review their [schemas and stability status](../schemas.md).
 
+## Install the published release
+
+Use Python 3.11 through 3.14 in an activated virtual environment or another
+dedicated CLI environment. Run these commands outside the Evagix source checkout
+to install or upgrade to this specific release:
+
+```bash
+python -m pip install --upgrade evagix==0.2.0
+python -m pip check
+python -I -m evagix --version
+evgx --version
+```
+
+Both entry points should report `evagix 0.2.0`. Use the same environment for
+the report commands below. An unpinned `python -m pip install --upgrade evagix`
+selects the latest available release, which may be newer when this guide is read.
+
 ## What is included
 
 The existing readiness, README-audit, generated-context and integrity commands
-remain available. This candidate also includes these Preview capabilities:
+remain available. This release also includes these Preview capabilities:
 
 | Capability | What the report establishes |
 | --- | --- |
@@ -34,8 +52,9 @@ prove malicious intent or provide comprehensive protection.
 
 ## Build and install local artifacts
 
-Use a separate environment so evaluation does not replace a working `0.1.2`
-installation. With the project's development and build tools already installed,
+This optional maintainer/developer path is not required for a PyPI installation.
+Use a separate environment so evaluation does not replace a working installation.
+With the project's development and build tools already installed,
 build the wheel and source distribution into a directory containing no older
 artifacts:
 
@@ -49,8 +68,10 @@ The offline artifact verifier uses the current interpreter's installed build
 toolchain for the source distribution. It installs each artifact in a separate
 temporary environment and exercises the installed package outside the source
 checkout. Missing build dependencies must be supplied before this offline check;
-it does not download them. These commands are verification instructions, not a
-record that the final release candidate has passed them.
+it does not download them. These commands verify a local build; they do not
+establish that its bytes match the published distributions. Follow the
+[release runbook](releasing.md#download-and-preserve-the-original-files) to
+preserve the original publication artifacts.
 
 Evagix has no runtime dependencies. To install the local wheel without contacting
 a package index:
@@ -119,6 +140,11 @@ GitHub metadata and matching local Git snapshots.
 
 ## Upgrade from 0.1.2
 
+Use the pinned command in [Install the published release](#install-the-published-release)
+in the environment you intend to upgrade. To rehearse the upgrade, first install
+`evagix==0.1.2` in a disposable environment, then follow the same steps. Review
+these compatibility notes before updating CI:
+
 - Default `doctor` now checks dangerous commands, prompt-injection indicators
   and incomplete reads in discovered and configured agent-context files.
   Previously passing repositories can show additional findings, lower scores
@@ -144,7 +170,7 @@ GitHub metadata and matching local Git snapshots.
   completion, test quality or merge readiness.
 
 For an offline upgrade check, first install a trusted local `0.1.2` wheel into a
-disposable environment, record the version, then install the candidate wheel
+disposable environment, record the version, then install the verified `0.2.0` wheel
 there using `pip install --no-index --no-deps --upgrade`. Check both `evagix`
 and `evgx`, and exercise the existing commands and relevant new reports outside
 the checkout. Keep the original working environment for rollback; installing
@@ -153,25 +179,26 @@ the package does not migrate repository configuration or generated files.
 ## CI and installation pins
 
 `init-ci` retains its existing defaults: the Git ref follows the installed
-version, and PyPI mode uses that version unless overridden. While `0.2.0` is
-unpublished, `v0.2.0` and `evagix==0.2.0` are not available installation sources.
-Do not deploy a generated workflow with those defaults yet.
+version, and PyPI mode uses that version unless overridden. The published
+`v0.2.0` tag and `evagix==0.2.0` package are available installation sources.
 
-For an existing readiness workflow using the published package, select it
-explicitly:
+For a downstream readiness workflow, select the published package explicitly:
 
 ```bash
-evagix init-ci . --install-mode pypi --package-version 0.1.2 --fail-under 85
+evagix init-ci . --install-mode pypi --package-version 0.2.0 --fail-under 85
 ```
 
-That workflow uses the `0.1.2` features. The advisory summary in Evagix's own CI
+`init-ci` refuses to overwrite an existing workflow unless `--force` is supplied.
+Review any replacement and the `doctor` compatibility notes before applying it.
+
+The advisory summary in Evagix's own CI
 continues to install the independently reviewed tool commit
 `d42c4494bbe0c306998134c8adb29fc414cf0297`, as documented in its
-[integration recipe](pr-review-summary.md). Preparing this candidate does not
-change that pin. The summary tool runs independently of the PR code it inspects;
+[integration recipe](pr-review-summary.md). Publishing `0.2.0` does not
+automatically change that pin. The summary tool runs independently of the PR code it inspects;
 it does not run `doctor`, `eval-context` or prompt-injection scans.
 
-Publication requires a separate maintainer decision. Follow the
+Publishing a future release requires a separate maintainer decision. Follow the
 [release runbook](releasing.md) for final-candidate checks, authorization,
 publication and recovery. Creating local artifacts does not require a tag or a
 published GitHub release.

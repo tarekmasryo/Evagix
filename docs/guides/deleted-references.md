@@ -1,7 +1,7 @@
 # Find links broken by committed file deletions
 
-`changed --references` is a preview feature in the unpublished
-[0.2.0 release candidate](preview-release.md). It checks explicit local Markdown
+`changed --references` is a preview feature in the published
+[0.2.0 release](preview-release.md). It checks explicit local Markdown
 links in the repository-root `README.md` and `AGENTS.md`.
 
 ```bash

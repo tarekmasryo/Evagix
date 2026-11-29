@@ -2,7 +2,7 @@
 
 `changed --tests` is an offline, advisory preview for committed Python test
 changes. It compares the unique merge base of the selected refs with the head.
-It is included in the unpublished [0.2.0 release candidate](preview-release.md)
+It is included in the published [0.2.0 release](preview-release.md)
 and is not in the published `0.1.2` package.
 
 ```bash

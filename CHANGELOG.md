@@ -4,9 +4,9 @@ All notable user-facing changes to Evagix are documented here.
 
 ## [Unreleased]
 
-## 0.2.0 (prepared, not published)
+## [0.2.0]
 
-This candidate consolidates the unpublished `0.2.0a1` preview and subsequent
+This release consolidates the unpublished `0.2.0a1` preview and subsequent
 changes. See the [installation and upgrade guide](docs/guides/preview-release.md).
 New evidence and change-report contracts remain Preview; they are advisory and
 do not establish tested-code provenance, task completion, or merge approval.
@@ -89,6 +89,7 @@ First public release.
 - Ambiguous evidence is reported for review rather than treated as verified truth.
 - The package supports Python 3.11 through 3.14 and has no runtime dependencies.
 
+[0.2.0]: https://github.com/tarekmasryo/Evagix/releases/tag/v0.2.0
 [0.1.2]: https://github.com/tarekmasryo/Evagix/releases/tag/v0.1.2
 [0.1.1]: https://github.com/tarekmasryo/Evagix/releases/tag/v0.1.1
 [0.1.0]: https://github.com/tarekmasryo/Evagix/releases/tag/v0.1.0

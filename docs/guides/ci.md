@@ -24,20 +24,19 @@ evagix init-ci . --fail-under 85
 
 The command writes `.github/workflows/evagix.yml` and refuses to overwrite an existing workflow unless `--force` is supplied.
 
-When using the unpublished `0.2.0` release candidate, select an available installation
-source explicitly. Default Git refs and PyPI versions follow the installed tool
-version, so they are not downloadable until that version is published. See the
-[release preparation notes](preview-release.md#ci-and-installation-pins).
+Default Git refs and PyPI versions follow the installed tool version. The
+`v0.2.0` tag and `evagix==0.2.0` package are published and available. See the
+[release and upgrade notes](preview-release.md#ci-and-installation-pins).
 
 ### Install modes
 
-After `0.2.0` is published to PyPI, select it explicitly:
+Select the published `0.2.0` package explicitly:
 
 ```bash
 evagix init-ci . --install-mode pypi --package-version 0.2.0 --fail-under 85
 ```
 
-After the `v0.2.0` tag is available, pin that GitHub ref:
+To install from GitHub, pin the published tag:
 
 ```bash
 evagix init-ci . --install-mode github --repo tarekmasryo/Evagix --ref v0.2.0 --fail-under 85
@@ -55,8 +54,7 @@ readiness workflow or change `init-ci`.
 
 ## Pre-commit
 
-Evagix exposes downstream pre-commit hooks. Use this pin after the `v0.2.0`
-tag is available:
+Evagix exposes downstream pre-commit hooks. Pin the published `v0.2.0` tag:
 
 ```yaml
 repos:

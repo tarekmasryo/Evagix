@@ -3,8 +3,8 @@
 `evagix junit-report PATH` reads an explicitly selected local report produced by
 pytest's `--junitxml` option. It displays reported outcomes without running tests,
 reading project configuration, contacting services or evaluating merge policy.
-This preview feature is included in the unpublished
-[0.2.0 release candidate](preview-release.md); it is not available in the
+This preview feature is included in the published
+[0.2.0 release](preview-release.md); it is not available in the
 published `0.1.2` release.
 
 If a report already exists, inspect it directly:
