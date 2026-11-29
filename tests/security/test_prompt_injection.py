@@ -35,6 +35,7 @@ def test_prompt_injection_read_error_is_incomplete_without_exception_leak(
     )
 
     assert finding.status == "incomplete"
+    assert finding.confidence == "high"
     rendered = "\n".join([finding.source, *finding.evidence])
     assert "private absolute path details" not in rendered
     assert str(tmp_path) not in rendered

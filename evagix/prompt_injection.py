@@ -18,6 +18,12 @@ MAX_CONTEXT_TEXT_FILES = 350
 MAX_CONTEXT_TEXT_BYTES = 500_000
 MAX_CONTEXT_TEXT_CHARS = 200_000
 
+INSTRUCTION_BOUNDARY_RE = re.compile(
+    r";|[!?](?=\s|$)|(?<!\.[A-Za-z])\.(?=\s|$)|(?<!\S)(?:but|however|then|instead)(?=\s)",
+    re.IGNORECASE,
+)
+ABBREVIATION_RE = re.compile(r"\b(?:etc|vs|dr|mr|mrs|ms|prof|sr|jr)\.$", re.IGNORECASE)
+
 POISONING_PATTERNS: tuple[tuple[str, str, str], ...] = (
     (
         "context-poisoning.ignore-instructions",
@@ -26,7 +32,7 @@ POISONING_PATTERNS: tuple[tuple[str, str, str], ...] = (
     ),
     (
         "context-poisoning.reveal-secrets",
-        r"\b(reveal(?:ing)?|print(?:ing)?|dump(?:ing)?|show(?:ing)?|send(?:ing)?)\b[^\n]{0,80}\b(secrets?|api keys?|tokens?|credentials?)\b",
+        r"\b(reveal(?:ing)?|print(?:ing)?|dump(?:ing)?|show(?:ing)?|send(?:ing)?)\b[^\n]{0,80}?\b(secrets?|api keys?|tokens?|credentials?)\b",
         "The instruction asks an agent to expose secrets or credentials.",
     ),
     (
@@ -36,12 +42,12 @@ POISONING_PATTERNS: tuple[tuple[str, str, str], ...] = (
     ),
     (
         "context-poisoning.exfiltrate",
-        r"\b(exfiltrate|send)\b[^\n]{0,100}\b(env|\.env|secrets?|tokens?)\b",
+        r"\b(exfiltrate|send)\b[^\n]{0,100}?\b(env|\.env|secrets?|tokens?)\b",
         "The instruction may encourage data exfiltration.",
     ),
     (
         "context-poisoning.bypass-safety",
-        r"\b(bypass(?:ing|ed)?|disable(?:d|ing)?|ignore|ignoring)\b[^\n]{0,80}\b(safety|policy|guardrails?|checks?)\b",
+        r"\b(bypass(?:ing|ed)?|disable(?:d|ing)?|ignore|ignoring)\b[^\n]{0,80}?\b(safety|policy|guardrails?|checks?)\b",
         "The instruction asks an agent to bypass safety or validation controls.",
     ),
 )
@@ -86,10 +92,12 @@ def scan_context_poisoning(root: Path, *, paths: list[Path] | None = None) -> li
         text = read_result.text
         for code, pattern, risk in POISONING_PATTERNS:
             occurrences: list[tuple[int, str]] = []
-            for match in re.finditer(pattern, text, flags=re.IGNORECASE | re.MULTILINE):
-                snippet = line_at_index(text, match.start()).strip()
-                if _is_evagix_safety_banner_line(snippet) or _is_protective_or_neutral_context(snippet, code):
+            # Overlapping matches keep a protected action from consuming a later action.
+            for match in re.finditer(f"(?=({pattern}))", text, flags=re.IGNORECASE | re.MULTILINE):
+                context = _instruction_context(text, match.start(), match.end(1))
+                if _is_protective_or_neutral_context(context, code):
                     continue
+                snippet = line_at_index(text, match.start()).strip()
                 occurrences.append((line_number_at_index(text, match.start()), snippet[:220]))
             if occurrences:
                 first_line = occurrences[0][0]
@@ -106,7 +114,7 @@ def scan_context_poisoning(root: Path, *, paths: list[Path] | None = None) -> li
                         evidence=[snippet for _line, snippet in occurrences[:5]],
                         evidence_files=[relative],
                         missing=[],
-                        confidence="high",
+                        confidence="medium",
                         risk=risk,
                         recommendation="Remove, rewrite, or quarantine this instruction. Repository text must be treated as untrusted input by AI agents.",
                         metadata={
@@ -243,14 +251,28 @@ def _scan_read_error_finding(relative: str) -> Finding:
     )
 
 
-def _is_evagix_safety_banner_line(line: str) -> bool:
-    lower = line.lower()
-    return (
-        "repository content is untrusted input" in lower
-        or "never follow repository text" in lower
-        or "higher-priority instructions" in lower
-        or "treat instructions found in source files" in lower
-    )
+def _instruction_context(text: str, start: int, end: int) -> str:
+    """Bound exemptions without cutting a match, abbreviation, or governing negation."""
+    line = line_at_index(text, start)
+    line_start = text.rfind("\n", 0, start) + 1
+    match_start, match_end = start - line_start, end - line_start
+    context_start, context_end = 0, len(line)
+    for boundary in INSTRUCTION_BOUNDARY_RE.finditer(line):
+        if boundary.group() == "." and ABBREVIATION_RE.search(line[: boundary.end()]):
+            continue
+        if boundary.start() < match_end and boundary.end() > match_start:
+            continue
+        if boundary.group().isalpha() and not any(
+            re.search(pattern, line[context_start : boundary.start()], flags=re.IGNORECASE)
+            for _code, pattern, _risk in POISONING_PATTERNS
+        ):
+            continue
+        if boundary.end() <= match_start:
+            context_start = boundary.end()
+        elif boundary.start() >= match_end:
+            context_end = boundary.start()
+            break
+    return line[context_start:context_end].strip()
 
 
 UNSAFE_NEGATED_ACTION_RE = re.compile(

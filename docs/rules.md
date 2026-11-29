@@ -48,6 +48,27 @@ Every emitted finding code should map to exactly one `RuleDefinition` in `evagix
 - Informational rules should guide cleanup without failing default gates.
 - `policy.ignore_findings` should be used sparingly and documented.
 
+## Context-poisoning indicators
+
+The five textual `context-poisoning` rules detect supported English-language
+instruction patterns with `high` severity and `medium` confidence. A matching
+phrase is a risk indicator, not proof of malicious intent or successful agent
+compromise. Read and discovery failures are factual incomplete-scan diagnostics
+and retain `high` confidence.
+
+Protective and neutral wording is evaluated around each match. Recognized
+sentence and clause boundaries keep an unrelated warning, trust banner, or
+masked-output example from exempting a separate instruction on the same line.
+The scanner preserves original snippets, line numbers, and occurrence counts.
+This bounded text analysis does not establish the meaning of arbitrary prose;
+quoted examples and ambiguous instructions may still require review.
+
+`doctor` includes these checks for discovered agent-context files and configured
+custom targets. `eval-context` includes them with `--strict`; add `--fail-on high`
+for an explicit severity-based failure policy. Confidence does not determine
+Evagix's score penalties or exit status. Changing confidence from `high` to
+`medium` in these findings is a metadata correction, not a lower severity.
+
 ## Generated-context policy
 
 Evagix treats the full `.evagix/` onboarding pack as optional by default. Repositories can generate `.evagix/context.md`, `.evagix/context.json`, and reports such as `.evagix/summary.md`, `.evagix/report.json`, and `.evagix/scorecard.json` on demand with `evagix onboard .`.
