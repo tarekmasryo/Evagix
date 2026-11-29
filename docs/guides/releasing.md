@@ -2,9 +2,9 @@
 
 This runbook describes the existing
 [`publish-pypi.yml`](https://github.com/tarekmasryo/Evagix/blob/main/.github/workflows/publish-pypi.yml)
-workflow and the maintainer checks around it. `0.2.0` is currently an unpublished
-candidate. Local preparation does not authorize a tag, a GitHub release, an
-upload to TestPyPI or PyPI, or changes to publisher settings.
+workflow and the maintainer checks around it. Local preparation does not
+authorize a tag, a GitHub release, an upload to TestPyPI or PyPI, or changes to
+publisher settings.
 
 ## Prepare the final candidate
 
@@ -45,6 +45,8 @@ Before publishing, confirm rather than infer:
   workflow and their respective GitHub environments, `testpypi` and `pypi`.
 - Environment restrictions and required reviewers match the intended approval
   policy. Naming an environment in YAML does not establish its protections.
+- Immutable releases are enabled. Plan artifact preservation before publication;
+  the current workflow builds files only after the GitHub release is published.
 - The reviewed source and workflow are the ones that will run for the release.
 
 The workflow requests `id-token: write` for publication. That configuration is
@@ -93,11 +95,73 @@ The workflow retains three Actions artifacts for **seven days**:
 | `evagix-pypi-checksums` | `SHA256SUMS` for those distributions |
 | `evagix-source-zip` | Verified source ZIP and `SOURCE_SHA256SUMS` |
 
-It does not attach those files to the GitHub release automatically. Before they
-expire, preserve their exact bytes and, with maintainer authorization, attach the
-wheel, source distribution, verified source ZIP and checksum files as permanent
-release assets. Do not substitute GitHub's automatically generated source archive
-for the separately verified ZIP or regenerate checksum files from different bytes.
+### Immutable releases and storage
+
+This repository uses immutable GitHub releases. After publication, GitHub does
+not allow adding, replacing or deleting release assets, or moving the associated
+tag. Release notes and the latest-release label remain editable. See
+[GitHub's release documentation](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository#editing-a-release).
+
+The current workflow starts after publication and does not attach assets to the
+GitHub release. Wheels and source distributions are delivered through TestPyPI
+and PyPI; the separately verified source ZIP and checksum files remain Actions
+artifacts until preserved elsewhere. Release immutability does not extend their
+seven-day retention. Preserve them before expiry, even if production approval
+is still pending.
+
+Do not disable immutability, delete and recreate a release, or move its tag to
+attach files later. Attaching assets to a draft before publication would require
+a separately reviewed change to the build and publication sequence; it is not
+part of this workflow.
+
+### Download and preserve the original files
+
+1. Select the release's publication run and record the version, tag, source SHA,
+   run URL, run ID, attempt, job results, artifact IDs and expiry times. Confirm
+   the run's source SHA matches the approved tag and that its build succeeded.
+   Do not select artifacts by name across unrelated runs or rebuild missing files.
+2. Download the three artifacts into a new directory. In the commands below,
+   replace `RUN_ID` with that verified run ID and `ARCHIVE_DIR` with a dedicated
+   path outside the source checkout. Each command selects one artifact, so
+   `gh run download` extracts its contents directly into the requested directory:
+
+   ```bash
+   gh run download RUN_ID --repo tarekmasryo/Evagix --name evagix-pypi-dist --dir "ARCHIVE_DIR/dist"
+   gh run download RUN_ID --repo tarekmasryo/Evagix --name evagix-pypi-checksums --dir "ARCHIVE_DIR"
+   gh run download RUN_ID --repo tarekmasryo/Evagix --name evagix-source-zip --dir "ARCHIVE_DIR"
+   ```
+
+3. Verify every downloaded file against the original checksum manifests. Keep
+   the `dist/` layout: `SHA256SUMS` references `dist/<filename>`, while
+   `SOURCE_SHA256SUMS` references the source ZIP in the archive directory.
+   With `sha256sum` available, run these checks from `ARCHIVE_DIR` and stop on
+   any missing file or mismatch:
+
+   ```bash
+   sha256sum --check SHA256SUMS
+   sha256sum --check SOURCE_SHA256SUMS
+   ```
+
+   On PowerShell, compare `Get-FileHash -Algorithm SHA256` results for every
+   listed file with the corresponding manifest entry.
+4. From the repository checkout, verify the preserved source ZIP against the
+   recorded release commit. Replace `VERSION` and `RELEASE_SHA` with the recorded
+   values and use an absolute `ARCHIVE_DIR` path:
+
+   ```bash
+   python scripts/verify_source_archive.py "ARCHIVE_DIR/evagix-VERSION-source.zip" --repository . --revision RELEASE_SHA --prefix evagix-VERSION/
+   ```
+
+   Do not substitute GitHub's automatically generated source archive or regenerate
+   manifests from different bytes. The verifier checks both paths and member
+   contents against Git.
+5. Keep the verified files, original manifests and run records in maintainer-controlled
+   durable storage with a backup, retaining the directory layout. Check the copy's
+   hashes again. A temporary download directory or an expiring Actions artifact
+   alone is not long-term preservation. Uploading to another storage service
+   requires separate authorization.
+
+### Verify installation from the package index
 
 The pipeline's index checks install a verified downloaded wheel with `--no-index`.
 After production publication, also test the normal index resolver in separate
@@ -115,7 +179,7 @@ Use another clean environment to check `python -m pip install evagix` and a
 disposable `0.1.2` environment to check `python -m pip install --upgrade evagix`.
 Confirm the installed version and representative CLI behavior in each. When
 running this procedure for a later release, use that release's expected version.
-Verify release assets, documentation and package metadata agree before announcing
+Verify preserved artifacts, release notes and package metadata agree before announcing
 completion. These network checks are publication follow-up work, not local-only
 candidate checks.
 
