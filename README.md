@@ -67,9 +67,11 @@
 
 ## Quick start
 
-This checkout prepares the **unpublished `0.2.0a1` preview**. The installation
-commands below use the stable PyPI release. For the new advisory PR reports and
-deletion checks, follow the [preview installation and upgrade guide](https://github.com/tarekmasryo/Evagix/blob/main/docs/guides/preview-release.md).
+This checkout prepares **`0.2.0`; publication is pending**. The installation
+commands below use the published PyPI release. To try this candidate, follow the
+[0.2.0 installation and upgrade guide](https://github.com/tarekmasryo/Evagix/blob/main/docs/guides/preview-release.md).
+The new evidence reports and change checks retain their feature-level Preview
+contracts; a package version does not establish test provenance or merge readiness.
 
 Install Evagix from PyPI:
 
@@ -265,7 +267,7 @@ Most users only need a small part of the CLI.
 
 For the complete command inventory, flags, advanced workflows, and exit-code semantics, see [docs/commands.md](https://github.com/tarekmasryo/Evagix/blob/main/docs/commands.md).
 
-### Removed script instructions (0.2.0a1 preview)
+### Removed script instructions (Preview)
 
 Review script commands left behind when a committed change removes or renames a file:
 
@@ -283,7 +285,7 @@ also includes these findings. The repository's automatic CI job installs a
 reviewed commit containing this integration.
 This preview is not included in the published `0.1.2` release.
 
-### Optional GitHub evidence (0.2.0a1 preview)
+### Optional GitHub evidence (Preview)
 
 Start from a PR URL to see reported check outcomes and links that need attention:
 
@@ -302,7 +304,7 @@ reports whether its success claim is supported. This command uses the network;
 repository scans remain offline. It does not establish which code was actually
 tested or authorize a merge. See the [request format and evidence limits](https://github.com/tarekmasryo/Evagix/blob/main/docs/guides/github-check-collection.md).
 
-### Local pytest reports (development preview)
+### Local pytest reports (Preview)
 
 `evagix junit-report results.xml` reads an existing local pytest JUnit report and
 shows reported outcomes, skips and incomplete data. It does not run tests or
@@ -320,7 +322,23 @@ See the [optional summary input](https://github.com/tarekmasryo/Evagix/blob/main
 Alternatively, an explicit original artifact ZIP can be compared with GitHub run
 metadata inside the summary, using the requested PR head and repository identities.
 See the [optional artifact association](https://github.com/tarekmasryo/Evagix/blob/main/docs/guides/pr-review-summary.md#optional-github-junit-association).
-This addition follows the prepared `0.2.0a1` preview and is not published.
+These reports are included in the `0.2.0` candidate with Preview contracts.
+
+### Test and coverage changes (Preview)
+
+Review committed Python test-file removals, added unconditional skip declarations,
+and lower literal pytest-cov thresholds in GitHub Actions workflows:
+
+```bash
+evagix changed . --tests --base main --head HEAD
+evagix changed . --coverage --base main --head HEAD
+```
+
+These offline checks are advisory. Rename candidates, conditional skips, dynamic
+thresholds, and incomplete inspection have explicit handling; the reports do not
+prove that a change weakened the tests. See [test changes](https://github.com/tarekmasryo/Evagix/blob/main/docs/guides/test-changes.md)
+and [coverage declarations](https://github.com/tarekmasryo/Evagix/blob/main/docs/guides/coverage-thresholds.md).
+Both sections are also included in the combined PR summary.
 
 ### Strict gates
 
@@ -370,7 +388,8 @@ For gradual adoption:
 
 ### Pre-commit
 
-Evagix provides hooks for downstream repositories:
+Evagix provides hooks for downstream repositories. This example uses the published
+`v0.1.2` tag. Switch to `v0.2.0` only after publication and review the upgrade notes:
 
 ```yaml
 repos:

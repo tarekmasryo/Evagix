@@ -11,19 +11,14 @@ base and head commits match the explicit commits supplied by the caller. All
 repository inspections use that same pair. Existing standalone commands, JSON
 schemas, and exit-code meanings are unchanged.
 
-This module is included in the unpublished [0.2.0a1 preview](preview-release.md),
+This module is included in the unpublished [0.2.0 release candidate](preview-release.md),
 and is not included in the published `0.1.2` release. For local evaluation, use
-the preview wheel. The CI recipe below uses a separately reviewed commit
+the candidate wheel. The CI recipe below uses a separately reviewed commit
 containing the feature. Do not install the inspected PR's code as the
 verification tool.
 
-The test-change section is under development after the prepared preview. Use a
-reviewed build containing this addition to evaluate it. Evagix's automatic CI
-report includes the section through the reviewed tool pin described below.
-
-The coverage-declaration section is also under development after the prepared
-preview. It is included when running a reviewed build containing this addition;
-Evagix's automatic CI report includes it through the reviewed tool pin below.
+Evagix's automatic CI report includes the test-change and coverage-declaration
+sections through the reviewed tool pin described below.
 
 ## Local invocation
 
@@ -88,8 +83,7 @@ Unsupported structure or resource limits can stop inspection before XML
 well-formedness is established; these remain incomplete, never a clean result.
 An oversized rendered section or summary also returns `2` without partial output.
 
-This option is under development after the prepared `0.2.0a1` preview. Evagix's
-own CI reporting job attaches a minimized report from `Quality gates`, as
+Evagix's own CI reporting job attaches a minimized report from `Quality gates`, as
 described below. The optional integration recipe later in this guide does not
 collect or attach JUnit automatically.
 
@@ -139,7 +133,7 @@ was triggered by this PR. Test names and free-text failure details are omitted.
 
 The local XML reader and summaries without either JUnit option retain their
 behavior. Existing JSON schemas are unchanged. Evagix's automatic CI job uses
-this development-preview association for its minimized transfer, as described below.
+this preview association for its minimized transfer, as described below.
 
 ## Interpret the result
 

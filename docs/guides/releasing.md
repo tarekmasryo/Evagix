@@ -1,0 +1,143 @@
+# Maintainer release runbook
+
+This runbook describes the existing
+[`publish-pypi.yml`](https://github.com/tarekmasryo/Evagix/blob/main/.github/workflows/publish-pypi.yml)
+workflow and the maintainer checks around it. `0.2.0` is currently an unpublished
+candidate. Local preparation does not authorize a tag, a GitHub release, an
+upload to TestPyPI or PyPI, or changes to publisher settings.
+
+## Prepare the final candidate
+
+1. Review and merge the release preparation, then record the exact candidate
+   SHA. Confirm that package metadata, both CLI entry points, installation
+   defaults, release notes and support documentation agree on the version.
+   Keep Preview interface labels separate from package release status.
+2. Complete the required compile, lint, format, typing, full-test/coverage,
+   contract, security and self-governance checks. Record results against that
+   SHA. Require the Linux, Windows and macOS matrix for Python 3.11 through 3.14.
+3. Build and inspect the wheel and source distribution. Run `twine check
+   --strict`, clean installation and upgrade checks, and representative CLI
+   acceptance outside the checkout. Follow the [release guide](preview-release.md)
+   for local commands. Keep a single version's artifacts in each output directory.
+4. Build the documentation with `python -m mkdocs build --strict` using
+   `docs/requirements.txt`. Verify dependency-audit and hosted security results,
+   including CodeQL, for the same final SHA. The publication workflow runs
+   `pip-audit`, but does not itself run the strict documentation build or CodeQL;
+   missing results remain an explicit release prerequisite.
+5. Evaluate the installed candidate where applicable. Run the
+   [frozen summary evaluation](pr-summary-evaluation.md) from its documented
+   immutable snapshot against the installed candidate, retaining the original
+   harness, specifications and expectations. Record the candidate artifact and
+   its own results separately; do not attribute a previous commit's metrics to
+   the new package or change expectations to obtain a pass.
+
+These are required checks, not claims that they have already passed. Recheck
+affected gates after candidate changes and obtain the final hosted results
+before publication.
+
+## Verify external prerequisites
+
+Before publishing, confirm rather than infer:
+
+- The version and intended tag are available, the tag will point to the approved
+  SHA, and the maintainer has permission to publish the project.
+- Both TestPyPI and PyPI Trusted Publisher mappings match this repository,
+  workflow and their respective GitHub environments, `testpypi` and `pypi`.
+- Environment restrictions and required reviewers match the intended approval
+  policy. Naming an environment in YAML does not establish its protections.
+- The reviewed source and workflow are the ones that will run for the release.
+
+The workflow requests `id-token: write` for publication. That configuration is
+not evidence that the external publishers or environment protections are set up
+correctly; those settings have not been verified by local release preparation.
+Do not work around a publisher failure by introducing credentials into source,
+logs or release notes.
+
+## Publish only with explicit approval
+
+Obtain maintainer authorization for the exact version, candidate SHA and
+publication destinations before creating or pushing a tag or publishing a
+GitHub release. The tag must be `v` followed by the package version, such as
+`v0.2.0`.
+
+**Publishing a GitHub release starts publication, including for a prerelease.**
+The workflow is triggered by `release: published`; a prerelease checkbox does
+not make it TestPyPI-only. A GitHub release can therefore be public while its
+package publication is still pending or has failed. Track those states separately.
+
+The current pipeline then:
+
+1. Verifies the tag, checked-out commit and release event SHA agree, checks the
+   package version, and runs the release gates and platform matrix.
+2. Builds the release wheel and source distribution once, checks them and
+   clean-installs both. It creates a source ZIP from the same Git revision and
+   checks its paths and member bytes against that revision.
+3. Records SHA-256 checksums and stores the distributions and source archive as
+   Actions artifacts.
+4. Publishes the distributions to TestPyPI through Trusted Publishing. It
+   verifies the release file set, declared hashes and downloaded bytes against
+   the original build, then clean-installs the downloaded wheel.
+5. Publishes the same stored distributions to production PyPI, without rebuilding
+   between indexes. It repeats byte comparison and a clean wheel installation.
+
+Monitor every job. A successful upload alone is not a completed release; retain
+the final verification results and exact artifact checksums.
+
+## Preserve artifacts and verify user installation
+
+The workflow retains three Actions artifacts for **seven days**:
+
+| Artifact | Contents |
+| --- | --- |
+| `evagix-pypi-dist` | Wheel and source distribution |
+| `evagix-pypi-checksums` | `SHA256SUMS` for those distributions |
+| `evagix-source-zip` | Verified source ZIP and `SOURCE_SHA256SUMS` |
+
+It does not attach those files to the GitHub release automatically. Before they
+expire, preserve their exact bytes and, with maintainer authorization, attach the
+wheel, source distribution, verified source ZIP and checksum files as permanent
+release assets. Do not substitute GitHub's automatically generated source archive
+for the separately verified ZIP or regenerate checksum files from different bytes.
+
+The pipeline's index checks install a verified downloaded wheel with `--no-index`.
+After production publication, also test the normal index resolver in separate
+clean environments outside the checkout:
+
+```bash
+python -m pip install evagix==0.2.0
+python -m pip check
+evagix --version
+evgx --version
+evagix --help
+```
+
+Use another clean environment to check `python -m pip install evagix` and a
+disposable `0.1.2` environment to check `python -m pip install --upgrade evagix`.
+Confirm the installed version and representative CLI behavior in each. When
+running this procedure for a later release, use that release's expected version.
+Verify release assets, documentation and package metadata agree before announcing
+completion. These network checks are publication follow-up work, not local-only
+candidate checks.
+
+## Recover from a partial failure
+
+Stop before retrying publication. Record the release/tag SHA, workflow run,
+successful and failed jobs, files already visible on each index, and their
+checksums. Preserve the original Actions artifacts before their retention expires.
+Do not assume a failed job means nothing was uploaded.
+
+| Failure point | Recovery boundary |
+| --- | --- |
+| Validation or build failed before upload | No package publication has been established. Fix and review the cause. Do not move a public tag to changed code; use a new version when the candidate changes. |
+| Upload completed but verification failed | Compare existing index bytes with the preserved build. Repair the verification failure and rerun only the necessary verification when appropriate; do not republish files that already exist. |
+| Only some distributions were uploaded | Inventory both indexes. If all existing files match the original build, obtain authorization for a controlled completion using only missing original files. The current workflow has no dedicated production recovery job. |
+| Published bytes differ or original artifacts are unavailable | Do not overwrite distributions, recreate uncertain bytes or move the tag. Stop publication, document the discrepancy and prepare a reviewed new version if necessary. |
+
+TestPyPI publication uses `skip-existing`, followed by exact-byte verification;
+the production publication step does not use `skip-existing`. Blindly rerunning
+the entire workflow can rebuild artifacts and is not a recovery procedure. Never
+reuse a version for modified bytes or bypass Trusted Publishing to force a retry.
+
+After any recovery, repeat the relevant byte comparisons and installation checks,
+then report the final GitHub, TestPyPI and PyPI states separately. A recovery that
+requires a workflow or publisher-setting change needs its own review and approval.

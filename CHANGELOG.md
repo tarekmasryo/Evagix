@@ -4,63 +4,44 @@ All notable user-facing changes to Evagix are documented here.
 
 ## [Unreleased]
 
-### Added
+## 0.2.0 (prepared, not published)
 
-- Include advisory coverage-threshold reductions in combined PR summaries for the same committed revisions. Missing or ambiguous declarations remain explicit; incomplete coverage inspection makes the summary incomplete. Standalone commands are unchanged.
-- Preview `changed --coverage` for advisory comparison of lower literal pytest-cov thresholds in committed GitHub Actions workflows. Reports include source locations and explicit comparison limits; missing or dynamic values are not treated as zero. Existing command contracts and CI gates are unchanged.
-- Include advisory test-file removals and added unconditional skip declarations in combined PR summaries for the same committed revisions. Rename candidates and inspection limits remain visible; incomplete test inspection makes the summary incomplete. Standalone commands and the pinned automatic CI report are unchanged.
-- Preview `changed --tests` for advisory review of removed Python test-file paths and added literal unconditional pytest skip declarations. Git rename candidates are shown separately; conditional skips, working-tree changes and test execution are excluded. Existing report contracts and automatic summaries are unchanged.
-- Optional GitHub JUnit artifact association in combined PR summaries, with explicit archive/run inputs and repository/head identity comparisons. Stale, mismatched or incomplete evidence remains visible; producing-attempt and tested-code provenance remain unknown. Existing local XML input is unchanged.
-- Preview `junit-github` command for associating an original local artifact ZIP with live GitHub run metadata. It compares the archive digest, run identity, expected provider revision and selected-attempt currentness; producing-attempt and tested-code provenance remain unknown. Existing offline JUnit behavior is unchanged.
-- Optional `--junit-report PATH` in the preview combined PR summary. Local pytest outcomes are displayed separately from GitHub evidence, with unverified source and unknown revision/run binding. Incomplete reports remain visible; JUnit reader errors fail before GitHub collection. Existing behavior without the option is unchanged.
-- Preview `junit-report PATH` for local pytest JUnit XML, with reported case outcomes, separate marker counts, incomplete-data diagnostics and bounded XML parsing. Source verification and execution/revision binding remain unverified or unknown. Text and JSON omit logs and failure bodies; existing scans and reports are unchanged.
-
-### Changed
-
-- Update this repository's reviewed CI tool pin to include underscore-prefixed token redaction and context-poisoning fixes. Automatic summary sections, permissions, isolation, and failure policies are unchanged.
-- Update this repository's reviewed CI tool pin to include lower literal coverage declarations in automatic advisory summaries. Reductions remain advisory; incomplete inspection makes the reporting job incomplete. Permissions, isolation, JUnit transfer and existing quality gates are unchanged.
-- Update this repository's reviewed CI tool pin to include test-file removals, added unconditional skip declarations and rename candidates in the automatic advisory summary. Complete findings remain advisory; incomplete test inspection makes the reporting job incomplete. Permissions, isolation, JUnit transfer and existing quality gates are unchanged.
-- Associate the minimized JUnit artifact in this repository's automatic PR summary with GitHub run metadata. The reviewed tool receives the original archive, upload ID and current run/attempt, with read-only Actions access and explicit incomplete or mismatched results. Test gates and public CLI/schema contracts are unchanged; artifact-producing attempt and tested-code provenance remain unknown.
-- Include minimized `Quality gates` JUnit results in this repository's advisory PR summary. Only counters and outcome markers are transferred, with ordinal labels and one-day retention; missing, incomplete or stale transfers are explicit. The reviewed tool pin includes JUnit support. Test gates, public CLI contracts and unverified report semantics are unchanged.
-
-### Fixed
-
-- Keep protective or neutral context from suppressing a separate prompt-injection indicator on the same line. Original source locations and explicit safety guidance are preserved; newly detected findings use the existing scoring and failure policies.
-- Report medium confidence for the five textual context-poisoning indicators, matching their rule definitions. High severity and severity-based penalties remain unchanged; incomplete-scan diagnostics retain high confidence.
-- Redact supported GitHub token patterns after underscore prefixes, including local JUnit display identities, while preserving surrounding text and existing report contracts.
-- Keep JSON output parseable when final text redaction would consume string delimiters or insert literal newlines, including credential examples in test identifiers. The fallback redacts structured values before serializing; ordinary text and valid redacted JSON are unchanged.
-
-## 0.2.0a1 (unreleased preview)
-
-Prepared for local evaluation; not published. See the
-[preview installation and upgrade guide](docs/guides/preview-release.md).
+This candidate consolidates the unpublished `0.2.0a1` preview and subsequent
+changes. See the [installation and upgrade guide](docs/guides/preview-release.md).
+New evidence and change-report contracts remain Preview; they are advisory and
+do not establish tested-code provenance, task completion, or merge approval.
 
 ### Added
 
-- Include deleted-script instruction findings in preview combined PR summaries, using the same immutable revisions as checks and deleted-file references. Findings remain advisory; incomplete script inspection makes the summary incomplete. Standalone report contracts are unchanged.
-- Preview `changed --scripts` mode for literal script instructions left behind by committed deletions or renames. It reports source locations and incomplete inspection, declares its repository-root working-directory assumption, and excludes ambiguous shell contexts. Existing changed-file and Markdown-link behavior is unchanged.
-- Run advisory PR summaries in this repository's CI after existing jobs finish, using an independently pinned tool and read-only permissions. Findings remain advisory; incomplete or unavailable reviews are visible job failures. Existing scan commands and release gates are unchanged.
-- Advisory Markdown summaries for PR check inventories, expected-check comparisons, and deleted-file references. An optional CI helper combines reports for matching immutable revisions without requiring an expectations file, leaving required-check coverage unknown. Explicit expectations are still read only from the base commit; existing outputs and exit codes are unchanged.
-- Optional `pr-checks --expectations` comparison against caller-supplied check names, producer IDs, kinds, and revision scopes. The advisory report distinguishes missing, pending, failed, and unverified expectations without changing default reports or collection exit codes.
-- Preview `changed --references` mode for advisory detection of explicit local Markdown links in root `README.md` and `AGENTS.md` whose file targets were deleted between the merge base and committed head. It reports source locations and inspection completeness without changing existing changed-file risk gates or schemas.
-- Preview `pr-checks <PR_URL>` report with no request file or manual execution IDs. It shows head and available test-merge check outcomes separately, keeps provider identity and detail links, and hides passed text rows by default. Collection status is separate from check success; required-check policy and merge readiness are not evaluated.
-- Preview `verify-check` command and optional GitHub.com collector for an explicitly selected push job execution. Collection verifies the provider endpoint, attempt scope, pagination, and observed run stability; results describe provider-reported outcomes, not checkout/test provenance or merge approval. Existing scans stay offline, and no runtime dependency or existing report schema changes.
-- Preview Python contract for verifying a specified check against supplied execution evidence and a separate caller assessment, with redacted results, a packaged schema, and a reproducible synthetic evaluation. It does not authenticate CI sources or change existing CLI behavior.
+- Preview `verify-check` contract and CLI, with an optional GitHub.com collector for an explicitly selected push job execution. Results separate provider-reported outcomes, source assessment, revision matching, and collection completeness.
+- Preview `pr-checks <PR_URL>` inventory of head and available test-merge checks, with provider identity, detail links, and optional expected-check comparison. Complete collection does not imply successful checks or satisfaction of required-check policy.
+- Preview `changed --references` and `changed --scripts` for supported root README and agent instructions left behind by committed file deletions or renames. Reports include source locations, assumptions, and incomplete-inspection diagnostics.
+- Preview `changed --tests` for removed Python test-file paths and added literal unconditional pytest skip declarations, with rename candidates shown separately. Conditional skips and test execution are outside its scope.
+- Preview `changed --coverage` for lower literal pytest-cov thresholds in committed GitHub Actions workflows. Missing or dynamic declarations are not treated as zero.
+- Preview `junit-report PATH` for bounded local pytest JUnit XML inspection. Outcomes and marker counts are reported without logs or failure bodies; source verification and execution/revision binding remain unverified or unknown.
+- Preview `junit-github` for associating an original local artifact ZIP with GitHub run metadata, comparing digest, identity, expected revision, and selected-attempt currentness. Producing-attempt and tested-code provenance remain unknown.
+- Combined advisory PR summaries for checks, deleted references and scripts, test changes, coverage declarations, and optional local JUnit or GitHub artifact association. Reports use matching committed revisions; missing or incomplete evidence remains explicit. Without base-commit expectations, required-check coverage remains unknown.
+- Reproducible synthetic evaluations for check verification and combined PR summaries, with frozen expectations, recorded failures, and explicit measurement limits.
 
 ### Changed
 
-- Update this repository's pinned advisory PR tool to include deleted-script instruction findings. Workflow permissions, isolation, and existing quality and release gates are unchanged.
+- This repository's CI runs advisory summaries with an independently reviewed tool pin and read-only permissions. Minimized JUnit transfers use ordinal labels and one-day retention. Complete findings remain advisory; incomplete or unavailable reporting is a visible job failure, separate from existing quality gates.
 
 ### Fixed
 
+- Inspect agent-context command safety, prompt-injection indicators, and incomplete reads in default `doctor`, including configured custom targets. Strict mode retains its additional checks without duplicate context-safety findings.
+- Detect supported `.env` reads with relative paths, options, multiple arguments, and PowerShell `Get-Content` / `gc`, including bare instructions. Environment templates remain excluded.
+- Filter nonmatching filenames before repository-boundary resolution during named-file and suffix discovery, preserving traversal budgets and validation for returned files.
 - Detect deleted-file links in adjacent continuation lines of plain Markdown list paragraphs, preserving source locations and conservative code-example filtering.
-- Inspect agent-context command safety, prompt-injection indicators, and incomplete reads in default `doctor`, including configured custom targets. Strict mode retains its additional checks without duplicating context safety findings.
-- Detect supported `.env` reads with relative paths, options, multiple arguments, and PowerShell `Get-Content` / `gc`, including bare commands in agent instructions. Environment templates remain excluded.
-- Filter nonmatching filenames before repository-boundary resolution during named-file and suffix discovery, while preserving traversal budgets and validation for returned files.
+- Keep protective or neutral context from suppressing a separate prompt-injection indicator on the same line. Report medium confidence for the five textual indicators, matching their rule definitions; high severity and existing penalties remain unchanged.
+- Redact supported GitHub token patterns after underscore prefixes, including local JUnit display identities.
+- Keep JSON output parseable when final text redaction would consume delimiters or insert literal newlines, using structured-value redaction before serialization when needed.
 
 ### Compatibility
 
-- Default `doctor` can now report additional findings and lower scores. Existing thresholds and error-level findings still determine its exit status. Review CI expectations before upgrading; CLI flags, JSON schemas, and exit-code values are unchanged.
+- Default `doctor` can report additional findings and lower scores. Existing thresholds and error-level findings still determine its exit status. Review CI expectations before upgrading; existing flags, schema contracts, and exit-code values are unchanged.
+- `check` continues to verify generated context. New Preview reports have separate contracts; successful collection is not evidence of successful tests or merge readiness.
+- Python 3.11 through 3.14 remains supported, with no runtime dependencies. Default scans stay offline and never execute repository commands.
 
 ## [0.1.2]
 

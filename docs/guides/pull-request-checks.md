@@ -1,6 +1,7 @@
 # Inspect checks from a pull request URL
 
-The `pr-checks` command in the [0.2.0a1 preview](preview-release.md) takes a GitHub.com PR URL. No local
+The preview `pr-checks` command in the unpublished
+[0.2.0 release candidate](preview-release.md) takes a GitHub.com PR URL. No local
 checkout, request file, workflow ID, or job ID is needed.
 
 ```bash
